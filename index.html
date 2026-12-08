@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>РыбаКарта — демо</title>
+<meta name="claude:search" content="Интерактивная демо-карта рыболовных мест. Можно вставить текст поста из соцсети, и программа сама найдёт место, рыбу, наживку, вес и дату, поставит точку на карте, а потом написать автору места в чате. Схематичная карта с метками, фильтром по рыбе и уровнями приватности точек.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--teal:#0b5d73;--teal2:#0b7a9b;--orange:#e0861a;--violet:#7a5cc2;--bg:#f4f7f6;--card:#fff;--line:#dbe4e2;--ink:#17323a;--mut:#5d7479}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+header{background:var(--teal);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+header .sub{font-size:13px;opacity:.85;flex:1;min-width:200px}
+header button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:410px 1fr}
+.panel{display:flex;flex-direction:column;min-height:0;background:var(--card);border-right:1px solid var(--line)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:11px 4px;border:0;background:none;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--teal);border-bottom-color:var(--teal)}
+.tabs .badge{background:var(--orange);color:#fff;border-radius:9px;font-size:11px;padding:1px 6px;margin-left:3px}
+.view{display:none;flex:1;min-height:0;overflow:auto;padding:14px}
+.view.on{display:block}
+#chatView.on{display:flex;flex-direction:column}
+#map{min-height:0;background:#eef2e6}
+.leaflet-container{background:#eef2e6;font:inherit}
+.pin{width:30px;height:30px;border-radius:50%;background:var(--c);border:3px solid #fff;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.lbl{white-space:nowrap;font-size:12px;color:#33545c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+.lbl.water{color:#2a6f8c;font-style:italic;font-size:13px}
+.dot{width:7px;height:7px;border-radius:50%;background:#6b8187;border:1px solid #fff}
+.filters{display:flex;gap:8px;margin-bottom:10px}
+input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;background:#fff}
+textarea{resize:vertical;min-height:120px}
+label{display:block;font-size:12px;color:var(--mut);margin:9px 0 3px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:#e6eeed;color:var(--teal)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:9px;cursor:pointer;background:#fff}
+.card:hover{border-color:var(--teal2)}
+.card h3{font-size:15px;margin:0 0 3px}
+.meta{font-size:12px;color:var(--mut)}
+.chip{display:inline-block;background:#e3f1f4;color:var(--teal);border-radius:12px;padding:1px 9px;font-size:12px;margin:2px 3px 2px 0}
+.chip.bait{background:#fdf0dc;color:#9a5a08}
+.tag{font-size:11px;border-radius:4px;padding:1px 6px;color:#fff;background:var(--c)}
+.hint{background:#f1f7f6;border-radius:10px;padding:10px 12px;font-size:13px;color:#3b5a61;margin-bottom:12px}
+.hint ol{margin:6px 0 0 18px;padding:0}
+.samples{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.status{margin:10px 0;padding:8px 10px;border-radius:8px;font-size:13px}
+.ok{background:#e6f4ea;color:#1d5b2e}.warn{background:#fff3df;color:#8a5200}.bad{background:#fde8e6;color:#8f2b20}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.leaflet-popup-content{margin:12px 14px;min-width:210px}
+.leaflet-popup-content h3{margin:0 0 2px;font-size:15px}
+.threads .card{display:flex;flex-direction:column}
+.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:6px 0}
+.msg{max-width:82%;padding:7px 11px;border-radius:12px;background:#eef3f2;align-self:flex-start;white-space:pre-wrap;word-break:break-word}
+.msg.me{background:var(--teal);color:#fff;align-self:flex-end}
+.msg small{display:block;font-size:10px;opacity:.7;margin-top:2px}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sugg button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#17323a;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:9999;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr;grid-template-rows:42vh 1fr}
+  #map{order:-1}
+  .panel{border-right:0;border-top:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎣 РыбаКарта <span style="font-weight:400;opacity:.8">· демо</span></h1>
+  <div class="sub">Демо без сервера: данные живут только в вашем браузере. Места-примеры и «авторы» выдуманы, карта схематичная.</div>
+  <button id="resetBtn">Сбросить демо</button>
+</header>
+<div class="app">
+  <div class="panel">
+    <div class="tabs">
+      <button data-tab="spots" class="on">Места</button>
+      <button data-tab="add">Из поста</button>
+      <button data-tab="chats">Чаты <span id="chatBadge" class="badge" hidden></span></button>
+    </div>
+
+    <section class="view on" id="spotsView">
+      <div class="filters">
+        <input id="q" placeholder="Поиск: Кинерет, Хайфа…">
+        <select id="fishFilter" style="max-width:150px"></select>
+      </div>
+      <div id="spotList"></div>
+    </section>
+
+    <section class="view" id="addView">
+      <div class="hint"><b>Как это работает в полной версии:</b> в Facebook под постом нажимаете «Поделиться» → «РыбаКарта». В демо вставьте текст поста вручную.
+        <ol><li>Вставьте текст поста</li><li>Программа находит место, рыбу, наживку, вес, дату</li><li>Проверяете черновик и сохраняете точку на карте</li></ol>
+        Разбор в демо работает по правилам. В полной версии это делает ИИ, он же читает скриншоты.</div>
+      <label for="postText">Текст поста</label>
+      <textarea id="postText" placeholder="Вставьте сюда пост рыбака…"></textarea>
+      <div class="meta">Попробовать на примере:</div>
+      <div class="samples" id="samples"></div>
+      <label for="postUrl">Ссылка на оригинал (необязательно)</label>
+      <input id="postUrl" placeholder="https://facebook.com/groups/…">
+      <div class="row" style="margin-top:12px"><button class="btn" id="parseBtn">Разобрать пост</button></div>
+      <div id="draft"></div>
+    </section>
+
+    <section class="view" id="chatView">
+      <div id="chatBody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+    </section>
+  </div>
+  <div id="map"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- утилиты ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const daysAgo=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return iso(d)};
+function fmtDate(s){
+  if(!s)return'';
+  const a=new Date(s+'T12:00:00'),b=new Date();b.setHours(12,0,0,0);
+  const n=Math.round((b-a)/864e5);
+  if(n===0)return'сегодня';if(n===1)return'вчера';
+  if(n>1&&n<30)return n+' дн. назад';
+  return pad(a.getDate())+'.'+pad(a.getMonth()+1)+'.'+a.getFullYear();
+}
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h}
+let toastT;
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
+
+/* ---------- хранилище ---------- */
+const KEY='fishmap.demo.v1';
+const state={user:[],chats:{},draft:null,openChat:null,tab:'spots'};
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');state.user=o.user||[];state.chats=o.chats||{}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({user:state.user,chats:state.chats}))}catch(e){}}
+load();
+
+/* ---------- данные ---------- */
+const PRIV={
+  exact:{label:'Точное место',color:'#0b7a9b'},
+  zone:{label:'Примерная зона (~1,5 км)',color:'#e0861a'},
+  request:{label:'Точка по запросу',color:'#7a5cc2'}
+};
+const SEED=[
+ {id:'s1',place:'Кинерет, Тверия',lat:32.7925,lon:35.5335,fish:['Карп','Тиляпия'],bait:['Кукуруза'],weight:3.5,date:daysAgo(1),author:'Давид К.',privacy:'exact',note:'Взял с лодки утром, ветра не было.'},
+ {id:'s2',place:'Кинерет, Эйн-Геб',lat:32.7860,lon:35.6340,fish:['Мушт','Тиляпия'],bait:['Тесто'],weight:2.0,date:daysAgo(5),author:'Мария С.',privacy:'zone',note:'Берег, камыш слева от пляжа.'},
+ {id:'s3',place:'Кинерет, Капернаум',lat:32.8810,lon:35.5750,fish:['Мушт'],bait:['Червь','Воблер'],weight:1.0,date:daysAgo(9),author:'Игорь Л.',privacy:'request',note:'Клюёт на закате у каменной гряды.'},
+ {id:'s4',place:'Хайфа, побережье',lat:32.8230,lon:34.9780,fish:['Лаврак','Сарган'],bait:['Воблер','Креветка'],weight:1.2,date:daysAgo(3),author:'Саша Р.',privacy:'exact',note:'С мола, во время прилива.'},
+ {id:'s5',place:'Река Яркон, устье',lat:32.0985,lon:34.7700,fish:['Кефаль','Тиляпия'],bait:['Тесто'],weight:0.8,date:daysAgo(2),author:'Лена В.',privacy:'exact',note:'Мелочь, но клюёт весь день.'},
+ {id:'s6',place:'Тель-Авив, побережье',lat:32.0780,lon:34.7580,fish:['Дорада','Барабулька'],bait:['Креветка'],weight:1.5,date:daysAgo(12),author:'Олег М.',privacy:'zone',note:'Ранним утром у волнореза.'},
+ {id:'s7',place:'Озеро Хула',lat:33.1070,lon:35.6050,fish:['Карп'],bait:['Бойлы'],weight:6.2,date:daysAgo(20),author:'Борис Т.',privacy:'request',note:'Крупный карп, ловили на бойлы.'},
+ {id:'s8',place:'Ашдод, порт',lat:31.8130,lon:34.6420,fish:['Лаврак'],bait:['Воблер'],weight:2.1,date:daysAgo(6),author:'Яна Ф.',privacy:'exact',note:'Вечером у выхода из порта.'}
+].map(s=>Object.assign(s,{demo:true}));
+const allSpots=()=>SEED.concat(state.user).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+const spotById=id=>allSpots().find(s=>s.id===id);
+
+/* ---------- «разбор поста» (в демо — правила, в полной версии — ИИ) ---------- */
+const W=p=>new RegExp('(?<![а-яёa-z0-9])(?:'+p+')(?![а-яёa-z])','i');
+const FISH=[
+ ['Карп','карп(а|у|ом|е|ы|ов|ики)?|сазан(а|у|ом|ы)?'],
+ ['Тиляпия','тиляпи(я|и|ю|ей|й)|амнон(а|у|ы)?'],
+ ['Мушт','мушт(а|у|ом|ы|ов)?|барбус(а|ы|ов)?'],
+ ['Лаврак','лаврак(а|у|и|ов)?|сибас(а|ы)?'],
+ ['Дорада','дорад(а|у|ы|е)|ципур(а|у|ы)'],
+ ['Сарган','сарган(а|у|ы|ов)?'],
+ ['Кефаль','кефал(ь|и|ью|ей)'],
+ ['Барабулька','барабул(я|и|ю|ька|ьки)'],
+ ['Окунь','окун(ь|я|ю|ем|и|ей)'],
+ ['Щука','щук(а|у|и|е|ой)'],
+ ['Судак','судак(а|у|и|ов)?'],
+ ['Сом','сом(а|у|ом|ы|ов|е)?'],
+ ['Лещ','лещ(а|у|и|ей)?'],
+ ['Плотва','плотв(а|у|ы|е|ой)'],
+ ['Жерех','жерех(а|у|и)?'],
+ ['Толстолобик','толстолоб(ик|ика|ики|а)?'],
+ ['Форель','форел(ь|и|ью)']
+].map(([n,p])=>[n,W(p)]);
+const BAIT=[
+ ['Кукуруза','кукуруз(а|у|ой|ы|е)'],
+ ['Червь','черв(ь|я|ей|и|ём|ем|ям)|червяк(а|и|ов)?'],
+ ['Опарыш','опар(ыш|ыша|ыши)'],
+ ['Мотыль','мотыл(ь|я|ём)'],
+ ['Тесто','тест(о|а|ом)|хлеб(а|ом)?'],
+ ['Бойлы','бойл(ы|ов|ами)?'],
+ ['Блесна','блесн(а|у|ы|е|ой)|вертушк(а|у|и)'],
+ ['Воблер','воблер(а|ы|ом|ов)?'],
+ ['Джиг/силикон','джиг(а|ом)?|силикон(а|овый|ом)?|твистер(ы|ом)?'],
+ ['Живец','живц(а|ом|ы)'],
+ ['Креветка','креветк(а|у|и|ой)'],
+ ['Мушка','мушк(а|у|и|ой)|нахлыст(е|ом)?']
+].map(([n,p])=>[n,W(p)]);
+const GAZ=[
+ ['Кинерет','Кинерет',32.82,35.59,1,'кинерет[а-яё]*|тивериадск[а-яё]+ озер[а-яё]+|галилейск[а-яё]+ мор[а-яё]+'],
+ ['Тверия','Кинерет, Тверия',32.7925,35.5335,3,'твери[яиюей]+|тивериад[а-яё]*'],
+ ['Эйн-Геб','Кинерет, Эйн-Геб',32.786,35.634,3,'эйн[- ]геб[а-яё]*'],
+ ['Капернаум','Кинерет, Капернаум',32.881,35.575,3,'капернаум[а-яё]*'],
+ ['Цемах','Кинерет, Цемах',32.703,35.585,3,'цемах[а-яё]*'],
+ ['Хула','Озеро Хула',33.107,35.605,2,'хул[аеуы]|хулой'],
+ ['Иордан','Река Иордан',32.93,35.62,1,'иордан[а-яё]*'],
+ ['Яркон','Река Яркон',32.0985,34.77,2,'яркон[а-яё]*'],
+ ['Тель-Авив','Тель-Авив, побережье',32.078,34.758,2,'тель[- ]?авив[а-яё]*'],
+ ['Хайфа','Хайфа, побережье',32.823,34.978,2,'хайф[а-яё]*'],
+ ['Акко','Акко, побережье',32.915,35.065,2,'акко'],
+ ['Хадера','Хадера, побережье',32.46,34.885,2,'хадер[а-яё]*'],
+ ['Нетания','Нетания, побережье',32.33,34.845,2,'нетани[а-яё]*'],
+ ['Ашдод','Ашдод, порт',31.813,34.642,2,'ашдод[а-яё]*'],
+ ['Средиземное море','Средиземное море',32.4,34.6,1,'средиземн[а-яё]+ мор[а-яё]+']
+].map(([name,title,lat,lon,spec,p])=>({name,title,lat,lon,spec,re:W(p)}));
+
+function parsePost(text){
+  const res={fish:[],bait:[],weight:null,date:iso(new Date()),lat:null,lon:null,geo:null,title:'',placeName:null};
+  // координаты (в тексте или в ссылке на карту)
+  let t=text;
+  const cm=/(-?\d{1,2}\.\d{3,})\s*[,;/\s]\s*(-?\d{1,3}\.\d{3,})/.exec(t);
+  if(cm){const la=+cm[1],lo=+cm[2];if(Math.abs(la)<=90&&Math.abs(lo)<=180){res.lat=la;res.lon=lo;res.geo='text';t=t.replace(cm[0],' ')}}
+  // место по названию
+  let best=null;
+  for(const g of GAZ){const m=g.re.exec(t);if(m){const c={g,i:m.index};if(!best||g.spec>best.g.spec||(g.spec===best.g.spec&&c.i<best.i))best=c}}
+  if(best){res.placeName=best.g.name;res.title=best.g.title;if(res.lat==null){res.lat=best.g.lat;res.lon=best.g.lon;res.geo='name'}}
+  else if(res.geo==='text')res.title='Место по координатам';
+  // рыба, наживка
+  for(const [n,re] of FISH)if(re.test(t))res.fish.push(n);
+  for(const [n,re] of BAIT)if(re.test(t))res.bait.push(n);
+  // вес
+  const ws=[...t.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:кг|килограмм[а-яё]*|kg)(?![а-яё])/gi)].map(m=>parseFloat(m[1].replace(',','.'))).filter(x=>x>0&&x<200);
+  if(ws.length)res.weight=Math.max(...ws);
+  // дата
+  const tt=t.replace(/(\d+(?:[.,]\d+)?)\s*(?:кг|kg)/gi,' ');
+  const dm=/(?<!\d)(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?(?![\d.]*\d)/.exec(tt);
+  if(/позавчера/i.test(t))res.date=daysAgo(2);
+  else if(/вчера/i.test(t))res.date=daysAgo(1);
+  else if(/сегодня/i.test(t))res.date=daysAgo(0);
+  else if(dm&&+dm[1]<=31&&+dm[2]>=1&&+dm[2]<=12){
+    const y=dm[3]?+dm[3]:new Date().getFullYear();
+    const d=new Date(y,+dm[2]-1,+dm[1],12);
+    if(d>new Date())d.setFullYear(d.getFullYear()-1);
+    res.date=iso(d);
+  }
+  return res;
+}
+
+const SAMPLES=[
+ ['Кинерет, карп','Вчера на Кинерете у Тверии взял 3.5 кг карпа и пару тиляпий. Брал на кукурузу, с лодки. Утро 6-9, ветра нет. Кто едет в выходные — пишите!'],
+ ['Яркон, координаты','Сегодня на Яркон (32.1015, 34.8123) поймал кефаль и тиляпию, на хлеб. 2 кг за вечер. Очень клюёт на закате.'],
+ ['Хайфа, лаврак','Позавчера в Хайфе с мола, лаврак 1,2 кг на воблер, ещё сарган на креветку. Прилив, закат, красота.'],
+ ['Не про рыбалку','Продам спиннинг Shimano, почти новый, 2000 шек, звоните вечером. Самовывоз.']
+];
+
+/* ---------- карта ---------- */
+const map=L.map('map',{minZoom:8,maxZoom:16,zoomSnap:.5,maxBounds:[[31.2,34.0],[33.5,36.3]],maxBoundsViscosity:.8});
+map.fitBounds([[31.7,34.55],[33.2,35.85]]);
+const sea=[[33.3,34.0],[33.3,35.13],[33.09,35.10],[32.92,35.07],[32.83,35.03],[32.80,34.96],[32.69,34.93],[32.45,34.88],[32.33,34.84],[32.08,34.76],[31.80,34.64],[31.2,34.4],[31.2,34.0]];
+L.polygon(sea,{color:'#9cc5d6',weight:1,fillColor:'#cfe6ef',fillOpacity:1,interactive:false}).addTo(map);
+const water={color:'#8dbdd0',weight:1,fillColor:'#cfe6ef',fillOpacity:1,interactive:false};
+L.polygon([[32.872,35.575],[32.866,35.605],[32.83,35.622],[32.78,35.622],[32.735,35.612],[32.712,35.585],[32.72,35.560],[32.76,35.548],[32.80,35.546],[32.845,35.548]],water).addTo(map);
+L.polygon([[33.12,35.59],[33.12,35.625],[33.09,35.625],[33.09,35.59]],water).addTo(map);
+const river={color:'#9cc5d6',weight:3,opacity:.9,interactive:false};
+L.polyline([[33.10,35.61],[32.99,35.62],[32.90,35.61]],river).addTo(map);
+L.polyline([[32.70,35.57],[32.55,35.56],[32.35,35.54],[32.10,35.55]],river).addTo(map);
+L.polyline([[32.10,34.93],[32.11,34.84],[32.10,34.80],[32.098,34.77]],river).addTo(map);
+function label(lat,lon,text,cls,dot){
+  const html=dot?'<div style="display:flex;align-items:center;gap:4px"><div class="dot"></div><span class="lbl '+(cls||'')+'">'+text+'</span></div>':'<span class="lbl '+(cls||'')+'">'+text+'</span>';
+  L.marker([lat,lon],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html,iconSize:dot?[90,14]:[0,0],iconAnchor:dot?[4,7]:[0,0]})}).addTo(map);
+}
+label(32.78,35.59,'Кинерет','water');label(33.135,35.55,'Хула','water');label(32.2,34.45,'Средиземное море','water');
+[['Хайфа',32.80,34.99],['Акко',32.92,35.07],['Тверия',32.79,35.53],['Хадера',32.44,34.91],['Нетания',32.32,34.86],['Тель-Авив',32.07,34.78],['Ашдод',31.80,34.65]].forEach(c=>label(c[1],c[2],c[0],'',true));
+
+const layer=L.layerGroup().addTo(map);
+const markers={};
+function displayPos(s){
+  if(s.privacy==='exact'||!s.privacy)return[s.lat,s.lon];
+  const h=hash(s.id);
+  return[s.lat+((h%200)/200-.5)*.012,s.lon+(((h>>8)%200)/200-.5)*.014];
+}
+function popupHtml(s){
+  const p=PRIV[s.privacy]||PRIV.exact;
+  const priv=s.privacy==='exact'?'':'<div class="meta" style="margin:4px 0">📍 '+p.label+(s.privacy==='request'?'. Точное место откроется после переписки с автором':'')+'</div>';
+  const btns=s.mine?'<button class="btn sm alt" data-act="del" data-id="'+esc(s.id)+'">Удалить</button>':'<button class="btn sm" data-act="chat" data-id="'+esc(s.id)+'">✉ Написать автору</button>';
+  return '<h3>'+esc(s.place)+'</h3><div class="meta">'+esc(s.author)+' · '+esc(fmtDate(s.date))+(s.demo?' · <i>пример</i>':'')+'</div>'+
+    '<div style="margin:6px 0">'+s.fish.map(f=>'<span class="chip">'+esc(f)+'</span>').join('')+s.bait.map(f=>'<span class="chip bait">'+esc(f)+'</span>').join('')+(s.weight?'<span class="chip">'+s.weight+' кг</span>':'')+'</div>'+
+    (s.note?'<div style="font-size:13px">'+esc(s.note)+'</div>':'')+priv+
+    (s.source?'<div class="meta" style="margin:4px 0">Источник: <a href="'+esc(s.source)+'" target="_blank" rel="noopener noreferrer">пост</a></div>':'')+
+    '<div style="margin-top:8px">'+btns+'</div>';
+}
+function filtered(){
+  const q=$('#q').value.trim().toLowerCase(),f=$('#fishFilter').value;
+  return allSpots().filter(s=>(!f||s.fish.includes(f))&&(!q||(s.place+' '+s.fish.join(' ')+' '+s.bait.join(' ')+' '+s.author).toLowerCase().includes(q)));
+}
+function renderMap(){
+  layer.clearLayers();for(const k in markers)delete markers[k];
+  filtered().forEach(s=>{
+    const p=PRIV[s.privacy]||PRIV.exact,pos=displayPos(s);
+    if(s.privacy&&s.privacy!=='exact')L.circle(pos,{radius:1500,color:p.color,weight:1.5,dashArray:'5 5',fillColor:p.color,fillOpacity:.12,interactive:false}).addTo(layer);
+    const m=L.marker(pos,{icon:L.divIcon({className:'',html:'<div class="pin" style="--c:'+p.color+'">🎣</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]})}).addTo(layer);
+    m.bindPopup(()=>popupHtml(s));
+    markers[s.id]=m;
+  });
+}
+function renderList(){
+  const list=filtered(),el=$('#spotList');
+  el.innerHTML=list.length?('<div class="meta" style="margin-bottom:8px">Мест: '+list.length+'</div>'+list.map(s=>{
+    const p=PRIV[s.privacy]||PRIV.exact;
+    return '<div class="card" data-act="focus" data-id="'+esc(s.id)+'"><h3>'+esc(s.place)+' <span class="tag" style="--c:'+p.color+'">'+esc(p.label.split(' (')[0])+'</span></h3>'+
+      '<div class="meta">'+esc(s.author)+' · '+esc(fmtDate(s.date))+(s.demo?' · пример':'')+'</div>'+
+      '<div>'+s.fish.map(f=>'<span class="chip">'+esc(f)+'</span>').join('')+s.bait.map(f=>'<span class="chip bait">'+esc(f)+'</span>').join('')+(s.weight?'<span class="chip">'+s.weight+' кг</span>':'')+'</div></div>';
+  }).join('')):'<div class="empty">Ничего не найдено</div>';
+}
+function renderFishFilter(){
+  const sel=$('#fishFilter'),cur=sel.value;
+  const fish=[...new Set(allSpots().flatMap(s=>s.fish))].sort();
+  sel.innerHTML='<option value="">Вся рыба</option>'+fish.map(f=>'<option'+(f===cur?' selected':'')+'>'+esc(f)+'</option>').join('');
+}
+function refresh(){renderFishFilter();renderMap();renderList();renderChats()}
+function focusSpot(id){
+  const s=spotById(id),m=markers[id];if(!s||!m)return;
+  map.flyTo(m.getLatLng(),13,{duration:.6});
+  map.once('moveend',()=>m.openPopup());
+}
+
+/* ---------- вкладки ---------- */
+function setTab(t){
+  state.tab=t;
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  $('#spotsView').classList.toggle('on',t==='spots');
+  $('#addView').classList.toggle('on',t==='add');
+  $('#chatView').classList.toggle('on',t==='chats');
+  if(t==='chats')renderChats();
+  if(t!=='add')clearDraftMarker();else if(state.draft)placeDraftMarker();
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+
+/* ---------- добавление из поста ---------- */
+$('#samples').innerHTML=SAMPLES.map((s,i)=>'<button class="btn alt sm" data-sample="'+i+'">'+esc(s[0])+'</button>').join('');
+let draftMarker=null;
+function clearDraftMarker(){if(draftMarker){map.removeLayer(draftMarker);draftMarker=null}}
+function placeDraftMarker(){
+  clearDraftMarker();
+  const d=state.draft;if(!d||d.lat==null)return;
+  draftMarker=L.marker([d.lat,d.lon],{draggable:true,zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="pin" style="--c:#d63b3b">📌</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
+  draftMarker.on('dragend',()=>{const p=draftMarker.getLatLng();d.lat=p.lat;d.lon=p.lng;d.geo='manual';updateCoordText()});
+}
+map.on('click',e=>{
+  if(state.tab!=='add'||!state.draft)return;
+  const d=state.draft;d.lat=e.latlng.lat;d.lon=e.latlng.lng;d.geo='manual';placeDraftMarker();updateCoordText();
+});
+function updateCoordText(){
+  const d=state.draft,el=$('#coordText');if(!el||!d)return;
+  el.textContent=d.lat==null?'не задано. Кликните по карте':d.lat.toFixed(4)+', '+d.lon.toFixed(4);
+  const st=$('#geoStatus');
+  if(st){
+    const m={text:['ok','✓ Координаты взяты из текста поста'],name:['ok','✓ Место найдено по названию «'+(d.placeName||'')+'». Можно уточнить, перетащив метку'],manual:['ok','✓ Точка выбрана на карте'],none:['warn','⚠ Место не найдено. Кликните по карте, чтобы поставить точку']}[d.geo||'none'];
+    st.className='status '+m[0];st.textContent=m[1];
+  }
+}
+function parseNow(){
+  const text=$('#postText').value.trim();
+  if(!text){toast('Сначала вставьте текст поста');return}
+  const r=parsePost(text);
+  const url=$('#postUrl').value.trim()||((/https?:\/\/\S*(facebook|instagram|fb)\.\S+/i.exec(text)||[])[0]||'');
+  state.draft=Object.assign(r,{source:url,note:text.length>300?text.slice(0,297)+'…':text});
+  const irrelevant=!r.fish.length&&r.lat==null;
+  if(irrelevant){
+    state.draft=null;clearDraftMarker();
+    $('#draft').innerHTML='<div class="status bad">Не нашли ни места, ни рыбы. Похоже, пост не про рыбалку, и в базу он не попадёт. В полной версии на этом этапе можно просто отклонить пост.</div>';
+    return;
+  }
+  renderDraft();placeDraftMarker();
+  if(r.lat!=null)map.flyTo([r.lat,r.lon],12,{duration:.6});
+}
+function renderDraft(){
+  const d=state.draft;
+  $('#draft').innerHTML='<h3 style="margin:16px 0 0">Черновик места</h3>'+
+   '<div id="geoStatus" class="status"></div>'+
+   '<label>Название места</label><input id="dTitle" value="'+esc(d.title)+'" placeholder="Например: Кинерет, Тверия">'+
+   '<div class="grid2"><div><label>Рыба (через запятую)</label><input id="dFish" value="'+esc(d.fish.join(', '))+'"></div>'+
+   '<div><label>Наживка / снасть</label><input id="dBait" value="'+esc(d.bait.join(', '))+'"></div></div>'+
+   '<div class="grid2"><div><label>Вес улова, кг</label><input id="dWeight" type="number" step="0.1" min="0" value="'+(d.weight||'')+'"></div>'+
+   '<div><label>Дата</label><input id="dDate" type="date" value="'+esc(d.date)+'"></div></div>'+
+   '<label>Автор</label><input id="dAuthor" value="Вы">'+
+   '<label>Кто увидит точное место</label><select id="dPriv"><option value="exact">Все: точное место</option><option value="zone">Все видят только зону ~1,5 км</option><option value="request">Точное место по запросу (после переписки)</option></select>'+
+   '<label>Координаты</label><div id="coordText" class="meta" style="font-size:14px;color:var(--ink)"></div>'+
+   '<div class="row" style="margin-top:14px"><button class="btn" id="saveBtn">Сохранить на карту</button><button class="btn alt" id="cancelBtn">Отмена</button></div>';
+  updateCoordText();
+  $('#saveBtn').onclick=saveDraft;
+  $('#cancelBtn').onclick=()=>{state.draft=null;clearDraftMarker();$('#draft').innerHTML=''};
+}
+const splitList=s=>s.split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+function saveDraft(){
+  const d=state.draft;if(!d)return;
+  if(d.lat==null){toast('Поставьте точку на карте');return}
+  const title=$('#dTitle').value.trim();if(!title){toast('Укажите название места');return}
+  const fish=splitList($('#dFish').value);if(!fish.length){toast('Укажите хотя бы одну рыбу');return}
+  const spot={id:'u'+Date.now(),mine:true,place:title,lat:d.lat,lon:d.lon,fish,bait:splitList($('#dBait').value),
+    weight:parseFloat($('#dWeight').value)||null,date:$('#dDate').value||iso(new Date()),author:$('#dAuthor').value.trim()||'Вы',
+    privacy:$('#dPriv').value,source:/^https?:\/\//i.test(d.source)?d.source:'',note:d.note};
+  state.user.push(spot);save();
+  state.draft=null;clearDraftMarker();$('#draft').innerHTML='';$('#postText').value='';$('#postUrl').value='';
+  $('#q').value='';$('#fishFilter').value='';
+  refresh();setTab('spots');toast('Место добавлено на карту');
+  setTimeout(()=>focusSpot(spot.id),50);
+}
+
+/* ---------- чаты ---------- */
+const REPLIES=[
+ [/точк|координат|где|мест/i,'Привет! Точку скину, когда выйду на связь. Это за поворотом, там заметный камыш.'],
+ [/клюёт|клев|берёт|как/i,'Сегодня слабовато, а вчера было хорошо с утра. Лучше приезжать до 9.'],
+ [/спасибо|благодар/i,'Пожалуйста! Удачной рыбалки 🎣'],
+ [/./,'Привет! Да, конечно, пишите, расскажу подробнее.']
+];
+function unread(){return Object.values(state.chats).reduce((n,c)=>n+(c.unread||0),0)}
+function renderChats(){
+  const b=$('#chatBadge'),u=unread();b.hidden=!u;b.textContent=u;
+  const el=$('#chatBody');
+  if(state.openChat){
+    const s=spotById(state.openChat);
+    if(!s){state.openChat=null;return renderChats()}
+    const c=state.chats[s.id]||(state.chats[s.id]={msgs:[],unread:0});c.unread=0;
+    const sug=['Привет! Как сейчас клюёт?','Можно точное место?','Спасибо за точку!'];
+    el.innerHTML='<div class="row" style="margin-bottom:6px"><button class="btn alt sm" data-act="back">←</button><div><b>'+esc(s.author)+'</b><div class="meta">'+esc(s.place)+' · демо: ответы имитируются</div></div></div>'+
+      '<div class="msgs" id="msgs">'+(c.msgs.length?c.msgs.map(m=>'<div class="msg '+(m.me?'me':'')+'">'+esc(m.text)+(m.demo?'<small>демо-ответ</small>':'')+'</div>').join(''):'<div class="empty">Напишите автору про это место</div>')+'</div>'+
+      '<div class="sugg">'+sug.map(t=>'<button data-act="sugg" data-t="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>'+
+      '<form id="chatForm" class="row" style="flex-wrap:nowrap"><input id="chatInput" placeholder="Сообщение…" autocomplete="off"><button class="btn">→</button></form>';
+    const ms=$('#msgs');ms.scrollTop=ms.scrollHeight;
+    $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(v)send(s.id,v)};
+  }else{
+    const ids=Object.keys(state.chats).filter(id=>spotById(id)&&state.chats[id].msgs.length);
+    el.innerHTML=ids.length?'<div class="threads">'+ids.map(id=>{
+      const s=spotById(id),c=state.chats[id],last=c.msgs[c.msgs.length-1];
+      return '<div class="card" data-act="chat" data-id="'+esc(id)+'"><h3>'+esc(s.author)+(c.unread?' <span class="badge" style="background:var(--orange);color:#fff;border-radius:9px;font-size:11px;padding:1px 6px">'+c.unread+'</span>':'')+'</h3><div class="meta">'+esc(s.place)+'</div><div style="font-size:13px;margin-top:3px">'+esc(last.text.slice(0,70))+'</div></div>';
+    }).join('')+'</div>':'<div class="empty">Чатов пока нет.<br>Откройте метку на карте и нажмите «Написать автору».</div>';
+  }
+}
+function send(id,text){
+  const c=state.chats[id]||(state.chats[id]={msgs:[],unread:0});
+  c.msgs.push({me:true,text});save();renderChats();
+  const rep=REPLIES.find(r=>r[0].test(text))[1];
+  setTimeout(()=>{
+    c.msgs.push({text:rep,demo:true});
+    if(state.openChat===id&&state.tab==='chats')c.unread=0;else c.unread=(c.unread||0)+1;
+    save();renderChats();
+  },1200);
+}
+function openChat(id){
+  const s=spotById(id);if(!s)return;
+  if(!state.chats[id])state.chats[id]={msgs:[],unread:0};
+  state.openChat=id;map.closePopup();setTab('chats');
+}
+
+/* ---------- события ---------- */
+document.addEventListener('click',e=>{
+  const sm=e.target.closest('[data-sample]');
+  if(sm){$('#postText').value=SAMPLES[+sm.dataset.sample][1];$('#postUrl').value='';parseNow();return}
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const id=el.dataset.id;
+  switch(el.dataset.act){
+    case'focus':focusSpot(id);break;
+    case'chat':openChat(id);break;
+    case'back':state.openChat=null;renderChats();break;
+    case'sugg':$('#chatInput').value=el.dataset.t;$('#chatInput').focus();break;
+    case'del':state.user=state.user.filter(s=>s.id!==id);delete state.chats[id];save();map.closePopup();refresh();toast('Место удалено');break;
+  }
+});
+$('#parseBtn').onclick=parseNow;
+$('#q').oninput=()=>{renderMap();renderList()};
+$('#fishFilter').onchange=()=>{renderMap();renderList()};
+$('#resetBtn').onclick=()=>{state.user=[];state.chats={};state.openChat=null;state.draft=null;clearDraftMarker();$('#draft').innerHTML='';save();refresh();toast('Демо сброшено')};
+
+refresh();
+setTimeout(()=>map.invalidateSize(),100);
+window.addEventListener('resize',()=>map.invalidateSize());
+})();
+</script>
+</body>
+</html>
