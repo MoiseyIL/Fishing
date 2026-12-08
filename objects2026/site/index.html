@@ -86,7 +86,7 @@ tr.rb{cursor:pointer}tr.rb:hover td{background:var(--soft)}
 dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
 dialog::backdrop{background:#0008}dialog form{padding:18px}dialog h3{margin:0 0 6px}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.toast{position:fixed;inset-inline:0;bottom:calc(16px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90vw;background:var(--slate);color:#fff;padding:10px 16px;border-radius:10px;z-index:20}
+.toast{position:fixed;inset-inline:0;bottom:calc(88px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90vw;background:var(--slate);color:#fff;padding:10px 16px;border-radius:10px;z-index:20}
 @media(max-width:600px){.stat b{font-size:19px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -133,7 +133,7 @@ impErr:'Не нашёл в файле нужные столбцы. Нужны х
 expT:'Выгрузка выполненных',expTxt:'Отметьте объекты — получите готовый Excel-отчёт (и фото) для заказчика. Потом уберите их в архив, чтобы не мешали в списке.',
 expX:'Скачать Excel',expZ:'Excel + фото (ZIP)',toArch:'Убрать в архив',archT:'Архив',archTxt:'Объекты в архиве не видны рабочим. Их можно снова выгрузить или вернуть в работу.',restore:'Вернуть в работу',
 selDone:'Выбрать все готовые',selAll:'Выбрать все',selNone:'Снять',preparing:'Готовлю файл…',selected:'Выбрано',photoN:'Фото',sumT:'Итог',visitsT:'Визиты',doneAt:'Дата выполнения',
-worksT:'Список работ',sortBy:'Сортировать',admImpD:'Новые заказы и изменения количества работ',admExpD:'Отчёт для заказчика и уборка выполненных',admArchD:'Убранные объекты',admPplD:'Пригласить рабочих, доступ к объектам',admLogD:'Кто когда был на объектах',pick:'Сначала отметьте объекты'},
+worksT:'Список работ',siteName:'Название объекта',stExec:'Статус выполнения',sortBy:'Сортировать',admImpD:'Новые заказы и изменения количества работ',admExpD:'Отчёт для заказчика и уборка выполненных',admArchD:'Убранные объекты',admPplD:'Пригласить рабочих, доступ к объектам',admLogD:'Кто когда был на объектах',pick:'Сначала отметьте объекты'},
 he:{app:'אתרים 2026',people:'אנשים',log:'יומן',out:'יציאה',login:'כניסה',register:'הרשמה',email:'אימייל',pass:'סיסמה (6 תווים לפחות)',yourName:'השם שלך',enter:'כניסה',signup:'הרשמה',checkMail:'בדוק את האימייל ואשר אותו, ואז היכנס.',
 pending:'ממתין לאישור',pendingTxt:'נרשמת. המנהל צריך לפתוח לך גישה — עדכן אותו.',blocked:'הגישה חסומה',noSites:'עדיין לא נפתח לך אף אתר. עדכן את המנהל.',
 search:'חיפוש: שם, כתובת, מספר',allD:'כל המחוזות',allS:'כל הסטטוסים',sites:'אתרים',pts:'נקודות בוצעו',waiting:'ממתינים',none:'לא נמצא',
@@ -158,7 +158,7 @@ impErr:'לא נמצאו העמודות הדרושות. צריך לפחות «מ�
 expT:'ייצוא אתרים שבוצעו',expTxt:'סמן אתרים — תקבל דוח אקסל מוכן (ותמונות) ללקוח. אחר כך העבר אותם לארכיון כדי שלא יפריעו ברשימה.',
 expX:'הורד אקסל',expZ:'אקסל + תמונות (ZIP)',toArch:'העבר לארכיון',archT:'ארכיון',archTxt:'אתרים בארכיון לא מוצגים לעובדים. אפשר לייצא שוב או להחזיר לעבודה.',restore:'החזר לעבודה',
 selDone:'בחר את כל שבוצעו',selAll:'בחר הכל',selNone:'נקה',preparing:'מכין קובץ…',selected:'נבחרו',photoN:'תמונות',sumT:'סיכום',visitsT:'ביקורים',doneAt:'תאריך ביצוע',
-worksT:'רשימת עבודות',sortBy:'מיון',admImpD:'הזמנות חדשות ושינוי כמויות',admExpD:'דוח ללקוח וניקוי אתרים שבוצעו',admArchD:'אתרים שהועברו לארכיון',admPplD:'הזמנת עובדים והרשאות',admLogD:'מי היה מתי באתרים',pick:'קודם סמן אתרים'}};
+worksT:'רשימת עבודות',siteName:'שם אתר',stExec:'סטטוס ביצוע',sortBy:'מיון',admImpD:'הזמנות חדשות ושינוי כמויות',admExpD:'דוח ללקוח וניקוי אתרים שבוצעו',admArchD:'אתרים שהועברו לארכיון',admPplD:'הזמנת עובדים והרשאות',admLogD:'מי היה מתי באתרים',pick:'קודם סמן אתרים'}};
 let lang;try{lang=localStorage.getItem('lang')}catch(e){}
 if(!lang)lang=(navigator.language||'').startsWith('he')?'he':'ru';
 const t=k=>T[lang][k]??T.ru[k]??k;
@@ -529,13 +529,15 @@ async function exportSites(ids,withPhotos){
     q(S.sb.from('visits').select('*').in('site_id',ids).neq('kind','open').order('at'))]);
   sites.sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
   const lastRep={};for(const r of reps)lastRep[r.site_id]=r.work_date;
-  const sum=[[t('num'),t('district'),t('name'),t('address'),t('planned'),t('pts'),t('status'),t('survey'),t('doneAt'),t('photoN'),t('notes')]];
+  // итог — в том же порядке столбцов и с теми же заголовками, что и файл заказчика; даты — настоящие даты Excel
+  const xD=v=>{if(!v)return '';const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d?new Date(y,m-1,d):''};
+  const sum=[[t('num'),t('district'),t('siteName'),t('address'),t('planned'),t('survey'),t('stExec'),t('notes'),t('pts'),t('doneAt'),t('photoN')]];
   const P=[[t('num'),t('name'),'#',t('pointNo'),t('cable'),t('place'),t('status'),t('note'),t('photoN'),t('edited'),'']];
   const Rp=[[t('num'),t('name'),t('date'),t('repDone'),t('repCables'),t('repProb'),'']];
   const V=[[t('num'),t('name'),t('date'),t('status'),'']];
   const sm=Object.fromEntries(sites.map(s=>[s.id,s]));const zip=withPhotos?new JSZip():null;const jobs=[];
   for(const s of sites){const sp=pts.filter(p=>p.site_id===s.id);const dir=safeName(s.num+' '+s.name);
-    sum.push([s.num,s.district,s.name,s.address,s.planned,`${sp.filter(p=>p.status==='done').length}/${sp.length}`,t('st_'+s.status),fmtD(s.survey),fmtD(lastRep[s.id]||s.archived_at),phs.filter(f=>f.site_id===s.id).length,s.notes]);
+    sum.push([s.num,s.district,s.name,s.address,Number(s.planned)||0,xD(s.survey),t('st_'+s.status),s.notes||'',`${sp.filter(p=>p.status==='done').length}/${sp.length}`,xD(lastRep[s.id]||s.archived_at),phs.filter(f=>f.site_id===s.id).length]);
     sp.forEach((p,i)=>{const own=phs.filter(f=>f.point_id===p.id);P.push([s.num,s.name,i+1,p.point_no,p.cable_no,p.place,t('ps_'+p.status),p.note,own.length,fmt(p.updated_at),nm(p.updated_by)]);
       own.forEach((f,k)=>jobs.push([f.path,`${dir}/${safeName((p.point_no||t('pt')+' '+(i+1)))}${own.length>1?'_'+(k+1):''}.${f.path.split('.').pop()}`]))});
     phs.filter(f=>f.site_id===s.id&&!f.point_id).forEach((f,k)=>jobs.push([f.path,`${dir}/${safeName(t('photos'))}_${k+1}.${f.path.split('.').pop()}`]));
@@ -543,9 +545,9 @@ async function exportSites(ids,withPhotos){
   for(const r of reps)Rp.push([sm[r.site_id]?.num,sm[r.site_id]?.name,fmtD(r.work_date),r.done_text,r.cables,r.problems,nm(r.user_id)]);
   for(const x of vis)V.push([sm[x.site_id]?.num,sm[x.site_id]?.name,fmt(x.at),t('v_'+x.kind),nm(x.user_id)]);
   const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:lang==='he'}]};
-  const add=(aoa,name)=>{const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=aoa[0].map((_,c)=>({wch:Math.min(45,Math.max(6,...aoa.map(r=>String(r[c]??'').length))+2)}));XLSX.utils.book_append_sheet(wb,ws,name)};
+  const add=(aoa,name)=>{const ws=XLSX.utils.aoa_to_sheet(aoa,{dateNF:'dd/mm/yyyy'});ws['!cols']=aoa[0].map((_,c)=>({wch:Math.min(45,Math.max(6,...aoa.map(r=>r[c] instanceof Date?11:String(r[c]??'').length))+2)}));XLSX.utils.book_append_sheet(wb,ws,name)};
   add(sum,t('sumT'));add(P,t('ptsT'));add(Rp,t('repT').slice(0,31));add(V,t('visitsT'));
-  const xbuf=XLSX.write(wb,{bookType:'xlsx',type:'array'});const base=(lang==='he'?'דוח_':'otchet_')+today();
+  const xbuf=XLSX.write(wb,{bookType:'xlsx',type:'array'});const base='objects2026_'+today();
   if(!withPhotos){saveBlob(new Blob([xbuf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),base+'.xlsx');return}
   zip.file(base+'.xlsx',xbuf);
   for(let i=0;i<jobs.length;i+=100){const part=jobs.slice(i,i+100);const {data}=await S.sb.storage.from('photos').createSignedUrls(part.map(j=>j[0]),600);
