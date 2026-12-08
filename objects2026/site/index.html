@@ -74,10 +74,18 @@ tr.rb{cursor:pointer}tr.rb:hover td{background:var(--soft)}
 .msort{display:none}@media(max-width:600px){.bar .msort{display:block;flex:1 1 100%;width:100%}}
 .selbar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--slate);color:#fff;border-radius:14px;padding:10px 12px;margin-top:12px;box-shadow:0 8px 24px #0004}
 .selbar button{background:transparent;color:#fff;border-color:#ffffff55}.selbar .pri{background:var(--acc);border-color:var(--acc)}
-@media(max-width:600px){.wtab.stack tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"num st c" "nm nm nm" "dist dt dt" "pts pts pts" "last last last";gap:2px 10px;padding:12px 0}
+@media(max-width:600px){.wtab.stack tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"num st c" "nm nm nm" "dist dt dt" "pts pts pts" "crew crew crew" "last last last";gap:2px 10px;padding:12px 0}
 .wtab.stack td{padding:0!important;background:none!important}.wtab.stack tr.on{background:var(--soft);border-radius:10px}.wtab.stack td::before{display:none!important}
-.wtab.stack td:nth-child(1){grid-area:c}.wtab.stack td:nth-child(2){grid-area:num}.wtab.stack td:nth-child(3){grid-area:dist;font-size:14px;color:var(--mute)}.wtab.stack td:nth-child(4){grid-area:nm}.wtab.stack td:nth-child(5){grid-area:pts}.wtab.stack td:nth-child(6){grid-area:dt;font-size:14px;color:var(--mute);text-align:end}.wtab.stack td:nth-child(7){grid-area:st}.wtab.stack td:nth-child(8){grid-area:last}.wtab.stack td:nth-child(8) br{display:none}.wtab.stack .w2::before{content:' · '}
+.wtab.stack td:nth-child(1){grid-area:c}.wtab.stack td:nth-child(2){grid-area:num}.wtab.stack td:nth-child(3){grid-area:dist;font-size:14px;color:var(--mute)}.wtab.stack td:nth-child(4){grid-area:nm}.wtab.stack td:nth-child(5){grid-area:pts}.wtab.stack td:nth-child(6){grid-area:dt;font-size:14px;color:var(--mute);text-align:end}.wtab.stack td:nth-child(7){grid-area:st}.wtab.stack td:nth-child(8){grid-area:crew}.wtab.stack td:nth-child(9){grid-area:last}.wtab.stack td:nth-child(9) br{display:none}.wtab.stack .w2::before{content:' · '}
 .selbar button{min-height:40px;padding:0 10px}}
+/* наряд */
+.ordp{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}.ordp h4{margin:0 0 6px;font-size:17px}
+.phbtn{display:flex;width:100%;margin-top:10px}.phbtn input{display:none}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs .ph{width:84px}
+.warn{background:light-dark(#fdeceb,#3a1d1b);color:var(--warn);border-radius:12px;padding:12px;margin:12px 0}
+.okbox{background:light-dark(#e8f5ee,#16291f);border-radius:12px;padding:16px;margin:12px 0}
+.nb{background:var(--acc);color:#fff;border-radius:20px;font-size:12px;padding:1px 8px;margin-inline-start:6px;white-space:nowrap}
+.b-open{color:#3a86c8}.b-submitted{color:var(--acc)}.b-accepted{color:var(--ok)}.b-returned{color:var(--warn)}
 .sites-chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 12px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
 .auth{max-width:420px;margin:8vh auto;padding:0 16px}
 .tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{flex:1}.tabs .on{background:var(--slate);color:#fff;border-color:var(--slate)}
@@ -133,7 +141,17 @@ impErr:'Не нашёл в файле нужные столбцы. Нужны х
 expT:'Выгрузка выполненных',expTxt:'Отметьте объекты — получите готовый Excel-отчёт (и фото) для заказчика. Потом уберите их в архив, чтобы не мешали в списке.',
 expX:'Скачать Excel',expZ:'Excel + фото (ZIP)',toArch:'Убрать в архив',archT:'Архив',archTxt:'Объекты в архиве не видны рабочим. Их можно снова выгрузить или вернуть в работу.',restore:'Вернуть в работу',
 selDone:'Выбрать все готовые',selAll:'Выбрать все',selNone:'Снять',preparing:'Готовлю файл…',selected:'Выбрано',photoN:'Фото',sumT:'Итог',visitsT:'Визиты',doneAt:'Дата выполнения',
-worksT:'Список работ',siteName:'Название объекта',stExec:'Статус выполнения',sortBy:'Сортировать',admImpD:'Новые заказы и изменения количества работ',admExpD:'Отчёт для заказчика и уборка выполненных',admArchD:'Убранные объекты',admPplD:'Пригласить рабочих, доступ к объектам',admLogD:'Кто когда был на объектах',pick:'Сначала отметьте объекты'},
+worksT:'Список работ',crewT:'Бригада',crewList:'Список бригады',admCrewD:'Имена бригадиров и помощников для нарядов',crewAdd:'+ Человек',crewName:'Имя',crewTxt:'Бригадир выбирает имена из этого списка, когда заполняет наряд.',myPhone:'Ваш телефон (WhatsApp) — сюда бригадир сообщит, что работа готова',inactive:'Не показывать',
+o_open:'Отправлено',o_submitted:'Сдано',o_accepted:'Принято',o_returned:'Возвращено',o_none:'Без наряда',isNew:'Новое',newOnly:'Новые сданные',
+ordT:'Наряд',ordSend:'Отправить бригадиру (WhatsApp)',ordResend:'Отправить ссылку ещё раз',ordNew:'Новый наряд',ordCancel:'Отменить наряд',ordWait:'Ссылка отправлена — ждём выполнения.',ordPick:'Кому отправить?',ordOther:'Выбрать контакт в WhatsApp',
+ordAccept:'Принять',ordReturn:'Вернуть на доработку',ordRetNote:'Что исправить (бригадир увидит)',ordAccepted:'Работа принята',
+brig:'Бригадир',helper:'Помощник',doneCnt:'Сделано точек',cableM:'Кабель, метров',pointName:'Имя точки',ordNotes:'Примечания / трудности',
+oSendMsg:'Наряд: объект {num} — {name}\n{addr}\nОткройте ссылку, заполните и нажмите «Отправить»:\n{link}',
+oHello:'Наряд на работу',oNav:'Навигация',oChoose:'— выберите —',oNoHelper:'без помощника',oPoint:'Точка',oTakePh:'Сфотографировать',oSave:'Сохранить и продолжить потом',oSubmit:'Отправить директору',
+oSent:'Работа отправлена директору ✓',oSentTxt:'Изменить уже нельзя. Если директор вернёт работу, ссылка откроется снова.',oNotify:'Сообщить директору в WhatsApp',
+oDoneMsg:'Работа на объекте {num} — {name} выполнена.\nБригада: {crew}\nТочек: {n}, кабель: {m} м.',oReturned:'Директор вернул работу',oBad:'Ссылка недействительна или объект закрыт. Обратитесь к директору.',
+oNeedBrig:'Выберите бригадира',oNeedName:'Впишите имя точки {i}',oNeedPh:'Сфотографируйте точку {i}',oNeedCnt:'Укажите, сколько точек сделано',oNoNet:'Нет связи — фото не загружено. Попробуйте ещё раз.',oDraft:'Сохранено. Можно продолжить позже по той же ссылке.',
+siteName:'Название объекта',stExec:'Статус выполнения',sortBy:'Сортировать',admImpD:'Новые заказы и изменения количества работ',admExpD:'Отчёт для заказчика и уборка выполненных',admArchD:'Убранные объекты',admPplD:'Пригласить рабочих, доступ к объектам',admLogD:'Кто когда был на объектах',pick:'Сначала отметьте объекты'},
 he:{app:'אתרים 2026',people:'אנשים',log:'יומן',out:'יציאה',login:'כניסה',register:'הרשמה',email:'אימייל',pass:'סיסמה (6 תווים לפחות)',yourName:'השם שלך',enter:'כניסה',signup:'הרשמה',checkMail:'בדוק את האימייל ואשר אותו, ואז היכנס.',
 pending:'ממתין לאישור',pendingTxt:'נרשמת. המנהל צריך לפתוח לך גישה — עדכן אותו.',blocked:'הגישה חסומה',noSites:'עדיין לא נפתח לך אף אתר. עדכן את המנהל.',
 search:'חיפוש: שם, כתובת, מספר',allD:'כל המחוזות',allS:'כל הסטטוסים',sites:'אתרים',pts:'נקודות בוצעו',waiting:'ממתינים',none:'לא נמצא',
@@ -158,7 +176,17 @@ impErr:'לא נמצאו העמודות הדרושות. צריך לפחות «מ�
 expT:'ייצוא אתרים שבוצעו',expTxt:'סמן אתרים — תקבל דוח אקסל מוכן (ותמונות) ללקוח. אחר כך העבר אותם לארכיון כדי שלא יפריעו ברשימה.',
 expX:'הורד אקסל',expZ:'אקסל + תמונות (ZIP)',toArch:'העבר לארכיון',archT:'ארכיון',archTxt:'אתרים בארכיון לא מוצגים לעובדים. אפשר לייצא שוב או להחזיר לעבודה.',restore:'החזר לעבודה',
 selDone:'בחר את כל שבוצעו',selAll:'בחר הכל',selNone:'נקה',preparing:'מכין קובץ…',selected:'נבחרו',photoN:'תמונות',sumT:'סיכום',visitsT:'ביקורים',doneAt:'תאריך ביצוע',
-worksT:'רשימת עבודות',siteName:'שם אתר',stExec:'סטטוס ביצוע',sortBy:'מיון',admImpD:'הזמנות חדשות ושינוי כמויות',admExpD:'דוח ללקוח וניקוי אתרים שבוצעו',admArchD:'אתרים שהועברו לארכיון',admPplD:'הזמנת עובדים והרשאות',admLogD:'מי היה מתי באתרים',pick:'קודם סמן אתרים'}};
+worksT:'רשימת עבודות',crewT:'צוות',crewList:'רשימת צוות',admCrewD:'שמות ראשי צוות ועוזרים לפקודות עבודה',crewAdd:'+ איש צוות',crewName:'שם',crewTxt:'ראש הצוות בוחר שמות מהרשימה הזו כשהוא ממלא את פקודת העבודה.',myPhone:'הטלפון שלך (וואטסאפ) — לכאן ראש הצוות יודיע שהעבודה מוכנה',inactive:'לא להציג',
+o_open:'נשלח',o_submitted:'הוגש',o_accepted:'אושר',o_returned:'הוחזר',o_none:'ללא פקודה',isNew:'חדש',newOnly:'הוגשו חדשים',
+ordT:'פקודת עבודה',ordSend:'שלח לראש צוות (וואטסאפ)',ordResend:'שלח קישור שוב',ordNew:'פקודה חדשה',ordCancel:'בטל פקודה',ordWait:'הקישור נשלח — ממתינים לביצוע.',ordPick:'למי לשלוח?',ordOther:'בחר איש קשר בוואטסאפ',
+ordAccept:'אשר',ordReturn:'החזר לתיקון',ordRetNote:'מה לתקן (ראש הצוות יראה)',ordAccepted:'העבודה אושרה',
+brig:'ראש צוות',helper:'עוזר',doneCnt:'נקודות שבוצעו',cableM:'כבל, מטרים',pointName:'שם הנקודה',ordNotes:'הערות / קשיים',
+oSendMsg:'פקודת עבודה: אתר {num} — {name}\n{addr}\nפתח את הקישור, מלא ולחץ «שלח»:\n{link}',
+oHello:'פקודת עבודה',oNav:'ניווט',oChoose:'— בחר —',oNoHelper:'ללא עוזר',oPoint:'נקודה',oTakePh:'צלם',oSave:'שמור והמשך אחר כך',oSubmit:'שלח למנהל',
+oSent:'העבודה נשלחה למנהל ✓',oSentTxt:'אי אפשר לשנות יותר. אם המנהל יחזיר את העבודה, הקישור ייפתח שוב.',oNotify:'הודע למנהל בוואטסאפ',
+oDoneMsg:'העבודה באתר {num} — {name} בוצעה.\nצוות: {crew}\nנקודות: {n}, כבל: {m} מ׳.',oReturned:'המנהל החזיר את העבודה',oBad:'הקישור לא תקף או שהאתר נסגר. פנה למנהל.',
+oNeedBrig:'בחר ראש צוות',oNeedName:'כתוב שם לנקודה {i}',oNeedPh:'צלם את נקודה {i}',oNeedCnt:'כתוב כמה נקודות בוצעו',oNoNet:'אין קליטה — התמונה לא עלתה. נסה שוב.',oDraft:'נשמר. אפשר להמשיך אחר כך מאותו קישור.',
+siteName:'שם אתר',stExec:'סטטוס ביצוע',sortBy:'מיון',admImpD:'הזמנות חדשות ושינוי כמויות',admExpD:'דוח ללקוח וניקוי אתרים שבוצעו',admArchD:'אתרים שהועברו לארכיון',admPplD:'הזמנת עובדים והרשאות',admLogD:'מי היה מתי באתרים',pick:'קודם סמן אתרים'}};
 let lang;try{lang=localStorage.getItem('lang')}catch(e){}
 if(!lang)lang=(navigator.language||'').startsWith('he')?'he':'ru';
 const t=k=>T[lang][k]??T.ru[k]??k;
@@ -169,7 +197,7 @@ const fmt=v=>{if(!v)return'—';const d=new Date(v);return d.toLocaleDateString(
 const fmtD=s=>{if(!s)return'—';const [y,m,d]=String(s).slice(0,10).split('-');return d?`${d}.${m}.${y}`:s};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const APP_LINK=location.origin+location.pathname;
-const S={sb:null,user:null,me:null,sites:[],counts:{},last:{},names:{},view:'list',siteId:null,pts:[],reps:[],phs:[],urls:{},vis:[],myVis:[],people:[],invites:[],acc:[],log:[],q:'',d:'',s:'',lsel:new Set(),sort:{k:'num',dir:1}};
+const S={sb:null,user:null,me:null,sites:[],counts:{},last:{},names:{},view:'list',siteId:null,pts:[],reps:[],phs:[],urls:{},vis:[],myVis:[],people:[],invites:[],acc:[],log:[],q:'',d:'',s:'',lsel:new Set(),sort:{k:'num',dir:1},ord:{},ords:[],crew:[],onlyNew:false};
 const isDir=()=>S.me?.role==='director';
 function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2800)}
 const nm=id=>id&&S.names[id]?S.names[id]:t('someone');
@@ -190,12 +218,11 @@ function chrome(){
 function renderAuth(mode='in',msg=''){
   chrome();
   $('view').innerHTML=`<div class="auth"><div class="sheet"><h2 style="margin-bottom:12px">${esc(t('app'))}</h2>
-  <div class="tabs"><button type="button" id="tIn" class="${mode==='in'?'on':''}">${esc(t('login'))}</button><button type="button" id="tUp" class="${mode==='up'?'on':''}">${esc(t('register'))}</button></div>
+  <h3 style="margin:0 0 4px">${esc(t('login'))}</h3>
   <form id="af">${mode==='up'?`<label for="an">${esc(t('yourName'))}</label><input id="an" autocomplete="name" required>`:''}
   <label for="ae">${esc(t('email'))}</label><input id="ae" type="email" autocomplete="email" required>
   <label for="ap">${esc(t('pass'))}</label><input id="ap" type="password" minlength="6" autocomplete="${mode==='up'?'new-password':'current-password'}" required>
   <div class="acts"><button class="pri" style="width:100%">${esc(mode==='up'?t('signup'):t('enter'))}</button></div><div class="err" id="aerr">${esc(msg)}</div></form></div></div>`;
-  $('tIn').onclick=()=>renderAuth('in');$('tUp').onclick=()=>renderAuth('up');
   $('af').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button.pri');b.disabled=true;$('aerr').textContent='';
     const email=$('ae').value.trim().toLowerCase(),password=$('ap').value;
     try{if(mode==='up'){const r=await S.sb.auth.signUp({email,password,options:{data:{name:$('an').value.trim()}}});if(r.error)throw r.error;if(!r.data.session){renderAuth('in',t('checkMail'));return}}
@@ -216,13 +243,17 @@ async function loadList(){
   S.last={};for(const v of vis)if(!S.last[v.site_id])S.last[v.site_id]=v;
   S.myVis=vis.filter(v=>v.user_id===S.user.id);
   for(const p of profs)S.names[p.id]=p.name||p.email;
+  S.ord={};if(isDir()){try{const os=await q(S.sb.from('orders').select('id,site_id,state,brigadier,helper,seen,created_at').order('created_at',{ascending:false}));for(const o of os)if(!S.ord[o.site_id])S.ord[o.site_id]=o}catch(e){console.warn('orders: выполните update-2-orders.sql',e)}}
 }
+const newCount=()=>Object.values(S.ord).filter(o=>o.state==='submitted'&&!o.seen&&S.sites.some(s=>s.id===o.site_id&&!s.archived)).length;
 async function loadSite(id){
   const [pts,reps,phs,vis]=await Promise.all([q(S.sb.from('points').select('*').eq('site_id',id).order('ord').order('updated_at')),
     q(S.sb.from('reports').select('*').eq('site_id',id).order('created_at',{ascending:false})),
     q(S.sb.from('photos').select('*').eq('site_id',id).order('created_at',{ascending:false})),
     q(S.sb.from('visits').select('*').eq('site_id',id).order('at',{ascending:false}).limit(60))]);
   S.pts=pts;S.reps=reps;S.phs=phs;S.vis=vis;
+  S.ords=isDir()?await q(S.sb.from('orders').select('*').eq('site_id',id).order('created_at',{ascending:false})):[];
+  const lo=S.ords[0];if(lo&&lo.state==='submitted'&&!lo.seen){lo.seen=true;if(S.ord[id])S.ord[id].seen=true;S.sb.from('orders').update({seen:true}).eq('id',lo.id).then(()=>{})}
   const need=phs.map(p=>p.path).filter(p=>!S.urls[p]);
   if(need.length){const {data}=await S.sb.storage.from('photos').createSignedUrls(need,3600*6);(data||[]).forEach(d=>{if(d.signedUrl)S.urls[d.path]=d.signedUrl})}
 }
@@ -237,6 +268,7 @@ async function route(){
     if(h.startsWith('site-')){S.view='site';S.siteId=h.slice(5);if(!S.sites.length)await loadList();await loadSite(S.siteId);logOpen(S.siteId)}
     else if(h==='people'&&isDir()){S.view='people';await loadPeople()}
     else if(h==='admin'&&isDir()){S.view='admin'}
+    else if(h==='crew'&&isDir()){S.view='crew';await loadCrew()}
     else if(h==='import'&&isDir()){S.view='import';S.imp=null;await loadList()}
     else if((h==='export'||h==='archive')&&isDir()){S.view=h;await loadList();S.sel=new Set(h==='export'?S.sites.filter(s=>!s.archived&&s.status==='done').map(s=>s.id):[])}
     else if(h==='log'&&isDir()){S.view='log';if(!S.sites.length)await loadList();S.log=await q(S.sb.from('visits').select('*').order('at',{ascending:false}).limit(400))}
@@ -244,7 +276,7 @@ async function route(){
   }catch(e){fail(e)}
   render();window.scrollTo(0,0);
 }
-function render(){chrome();const v=$('view');({list:renderList,site:renderSite,people:renderPeople,log:renderLog,admin:renderAdmin,import:renderImport,export:renderPick,archive:renderPick})[S.view](v)}
+function render(){chrome();const v=$('view');({list:renderList,site:renderSite,crew:renderCrew,people:renderPeople,log:renderLog,admin:renderAdmin,import:renderImport,export:renderPick,archive:renderPick})[S.view](v)}
 const openOnce={};
 function logOpen(id){if(openOnce[id]&&Date.now()-openOnce[id]<600000)return;openOnce[id]=Date.now();S.sb.from('visits').insert({site_id:id,kind:'open',user_id:S.user.id}).then(()=>{})}
 
@@ -266,25 +298,28 @@ function renderList(v){
 }
 
 // ---------- Рабочее место директора: список работ из Excel ----------
-const SORTS={num:s=>s.num,district:s=>s.district||'',name:s=>s.name||'',pts:s=>{const c=S.counts[s.id];return c&&c.n?c.d/c.n:-1},survey:s=>s.survey||'',status:s=>({pending:0,progress:1,done:2})[s.status]??0,last:s=>S.last[s.id]?.at||''};
+const SORTS={num:s=>s.num,district:s=>s.district||'',name:s=>s.name||'',pts:s=>{const c=S.counts[s.id];return c&&c.n?c.d/c.n:-1},survey:s=>s.survey||'',status:s=>({pending:0,progress:1,done:2})[s.status]??0,last:s=>S.last[s.id]?.at||'',crew:s=>{const o=S.ord[s.id];return o?({submitted:o.seen?1:0,returned:2,open:3,accepted:4})[o.state]:5}};
+const ordCell=o=>o?`${badge('o_',o.state)}${o.state==='submitted'&&!o.seen?`<span class="nb">${esc(t('isNew'))}</span>`:''}${o.brigadier?`<div class="sm">${esc(o.brigadier)}${o.helper?' + '+esc(o.helper):''}</div>`:''}`:`<span class="sm muted">${esc(t('o_none'))}</span>`;
 function renderDirList(v,all){
   const qq=S.q.trim().toLowerCase();const ds=[...new Set(all.map(s=>s.district).filter(Boolean))].sort();
   const {k,dir}=S.sort;const key=SORTS[k]||SORTS.num;
-  const list=all.filter(s=>(!S.d||s.district===S.d)&&(!S.s||s.status===S.s)&&(!qq||[s.num,s.name,s.address,s.district].join(' ').toLowerCase().includes(qq)))
+  const nNew=newCount();if(!nNew)S.onlyNew=false;
+  const list=all.filter(s=>(!S.d||s.district===S.d)&&(!S.s||s.status===S.s)&&(!S.onlyNew||(S.ord[s.id]?.state==='submitted'&&!S.ord[s.id].seen))&&(!qq||[s.num,s.name,s.address,s.district].join(' ').toLowerCase().includes(qq)))
     .sort((a,b)=>{const x=key(a),y=key(b);return dir*(typeof x==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))||String(a.num).localeCompare(String(b.num),undefined,{numeric:true})});
   for(const id of [...S.lsel])if(!all.some(s=>s.id===id))S.lsel.delete(id);
   let pd=0,pt=0;for(const s of all){const c=S.counts[s.id];if(c){pd+=c.d;pt+=c.n}}
   const th=(kk,l)=>`<th data-k="${kk}">${esc(t(l))}${k===kk?` <span class="ar">${dir>0?'▲':'▼'}</span>`:''}</th>`;
   const allOn=list.length&&list.every(s=>S.lsel.has(s.id));
   v.innerHTML=`<div class="stats"><div class="stat"><b>${all.length}</b><span class="sm muted">${esc(t('sites'))}</span></div><div class="stat"><b>${pd}/${pt}</b><span class="sm muted">${esc(t('pts'))}</span></div><div class="stat"><b>${all.filter(s=>s.status!=='done').length}</b><span class="sm muted">${esc(t('waiting'))}</span></div></div>
-  <section class="sheet"><h3>${esc(t('worksT'))} <span class="row"><button class="pri" id="goImp">${esc(t('impT'))}</button><button id="addSite">${esc(t('addSite'))}</button></span></h3>
-  <div class="bar"><input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(S.q)}"><select id="fd"><option value="">${esc(t('allD'))}</option>${ds.map(d=>`<option ${d===S.d?'selected':''}>${esc(d)}</option>`).join('')}</select><select id="fs"><option value="">${esc(t('allS'))}</option>${['pending','progress','done'].map(x=>`<option value="${x}" ${x===S.s?'selected':''}>${esc(t('st_'+x))}</option>`).join('')}</select><select id="msort" class="msort" aria-label="${esc(t('sortBy'))}">${[['num','num'],['district','district'],['name','name'],['pts','ptsT'],['survey','survey'],['status','status'],['last','lastv']].flatMap(([kk,l])=>[1,-1].map(d=>`<option value="${kk}:${d}" ${k===kk&&dir===d?'selected':''}>${esc(t('sortBy'))}: ${esc(t(l))} ${d>0?'▲':'▼'}</option>`)).join('')}</select></div>
-  ${list.length?`<table class="stack wtab"><thead><tr><th class="c"><input type="checkbox" id="selAll" ${allOn?'checked':''} aria-label="${esc(t('selAll'))}"></th>${th('num','num')}${th('district','district')}${th('name','name')}${th('pts','ptsT')}${th('survey','survey')}${th('status','status')}${th('last','lastv')}</tr></thead><tbody>
-  ${list.map(s=>{const c=S.counts[s.id]||{d:0,n:0},p=c.n?Math.round(100*c.d/c.n):0,l=S.last[s.id],on=S.lsel.has(s.id);return `<tr data-id="${esc(s.id)}" class="${on?'on':''}"><td class="c"><input type="checkbox" data-sel="${esc(s.id)}" ${on?'checked':''} aria-label="${esc(s.num)}"></td><td><b class="num">${esc(s.num)}</b></td><td>${esc(s.district)}</td><td><b>${esc(s.name)}</b>${s.address?`<div class="sm muted">${esc(s.address)}</div>`:''}</td><td>${c.d}/${c.n}${c.n!==Number(s.planned)?` <span class="sm muted">(${esc(t('planned'))} ${esc(s.planned)})</span>`:''}<div class="pbar"><i style="width:${p}%"></i></div></td><td>${esc(fmtD(s.survey))}</td><td>${badge('st_',s.status)}</td><td class="sm muted">${l?esc(fmt(l.at))+'<br><span class="w2">'+esc(nm(l.user_id))+'</span>':''}</td></tr>`}).join('')}</tbody></table>`:`<div class="empty muted">${esc(t('none'))}</div>`}</section>
+  <section class="sheet"><h3>${esc(t('worksT'))}${nNew?` <button id="onlyNew" class="${S.onlyNew?'pri':''}">${esc(t('newOnly'))}<span class="nb">${nNew}</span></button>`:''} <span class="row"><button class="pri" id="goImp">${esc(t('impT'))}</button><button id="addSite">${esc(t('addSite'))}</button></span></h3>
+  <div class="bar"><input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(S.q)}"><select id="fd"><option value="">${esc(t('allD'))}</option>${ds.map(d=>`<option ${d===S.d?'selected':''}>${esc(d)}</option>`).join('')}</select><select id="fs"><option value="">${esc(t('allS'))}</option>${['pending','progress','done'].map(x=>`<option value="${x}" ${x===S.s?'selected':''}>${esc(t('st_'+x))}</option>`).join('')}</select><select id="msort" class="msort" aria-label="${esc(t('sortBy'))}">${[['num','num'],['district','district'],['name','name'],['pts','ptsT'],['survey','survey'],['status','status'],['crew','crewT']].flatMap(([kk,l])=>[1,-1].map(d=>`<option value="${kk}:${d}" ${k===kk&&dir===d?'selected':''}>${esc(t('sortBy'))}: ${esc(t(l))} ${d>0?'▲':'▼'}</option>`)).join('')}</select></div>
+  ${list.length?`<table class="stack wtab"><thead><tr><th class="c"><input type="checkbox" id="selAll" ${allOn?'checked':''} aria-label="${esc(t('selAll'))}"></th>${th('num','num')}${th('district','district')}${th('name','name')}${th('pts','ptsT')}${th('survey','survey')}${th('status','status')}${th('crew','crewT')}</tr></thead><tbody>
+  ${list.map(s=>{const c=S.counts[s.id]||{d:0,n:0},p=c.n?Math.round(100*c.d/c.n):0,l=S.last[s.id],on=S.lsel.has(s.id);return `<tr data-id="${esc(s.id)}" class="${on?'on':''}"><td class="c"><input type="checkbox" data-sel="${esc(s.id)}" ${on?'checked':''} aria-label="${esc(s.num)}"></td><td><b class="num">${esc(s.num)}</b></td><td>${esc(s.district)}</td><td><b>${esc(s.name)}</b>${s.address?`<div class="sm muted">${esc(s.address)}</div>`:''}</td><td>${c.d}/${c.n}${c.n!==Number(s.planned)?` <span class="sm muted">(${esc(t('planned'))} ${esc(s.planned)})</span>`:''}<div class="pbar"><i style="width:${p}%"></i></div></td><td>${esc(fmtD(s.survey))}</td><td>${badge('st_',s.status)}</td><td>${ordCell(S.ord[s.id])}</td></tr>`}).join('')}</tbody></table>`:`<div class="empty muted">${esc(t('none'))}</div>`}</section>
   ${S.lsel.size?`<div class="selbar"><span>${esc(t('selected'))}: <b>${S.lsel.size}</b></span><button class="pri" id="lX">${esc(t('expX'))}</button><button id="lZ">${esc(t('expZ'))}</button><button id="lA">${esc(t('toArch'))}</button><button id="lN" style="margin-inline-start:auto">${esc(t('selNone'))}</button></div>`:''}`;
   const qi=$('q');qi.oninput=()=>{S.q=qi.value;const p=qi.selectionStart;renderDirList(v,all);const n=$('q');n.focus();n.setSelectionRange(p,p)};
   $('fd').onchange=e=>{S.d=e.target.value;render()};$('fs').onchange=e=>{S.s=e.target.value;render()};
   $('goImp').onclick=()=>{location.hash='import'};$('addSite').onclick=()=>editSite(null);
+  if($('onlyNew'))$('onlyNew').onclick=()=>{S.onlyNew=!S.onlyNew;renderDirList(v,all)};
   $('msort').onchange=e=>{const [kk,d]=e.target.value.split(':');S.sort={k:kk,dir:Number(d)};renderDirList(v,all)};
   v.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{const kk=h.dataset.k;S.sort=S.sort.k===kk?{k:kk,dir:-S.sort.dir}:{k:kk,dir:1};renderDirList(v,all)});
   if($('selAll'))$('selAll').onchange=e=>{for(const s of list)e.target.checked?S.lsel.add(s.id):S.lsel.delete(s.id);renderDirList(v,all)};
@@ -299,7 +334,7 @@ function renderDirList(v,all){
 
 // ---------- Site ----------
 function myIn(id){const m=S.vis.filter(x=>x.user_id===S.user.id&&x.kind!=='open');return m[0]?.kind==='in'?m[0]:null}
-function gallery(list){return list.length?`<div class="gal">${list.map(p=>{const u=S.urls[p.path];const pt=S.pts.find(x=>x.id===p.point_id);return `<div class="ph">${u?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" loading="lazy" alt=""></a>`:''}<span>${esc(pt?(pt.point_no||t('pt')+' '+pt.ord):fmtD(p.created_at))} · ${esc(nm(p.user_id))}</span>${isDir()?`<button type="button" data-delph="${esc(p.id)}">✕</button>`:''}</div>`}).join('')}</div>`:`<p class="muted">${esc(t('noPh'))}</p>`}
+function gallery(list){return list.length?`<div class="gal">${list.map(p=>{const u=S.urls[p.path];const pt=S.pts.find(x=>x.id===p.point_id);return `<div class="ph">${u?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" loading="lazy" alt=""></a>`:''}<span>${esc(pt?(pt.point_no||t('pt')+' '+pt.ord):p.point_idx?t('oPoint')+' '+p.point_idx:'')}${p.user_id?' · '+esc(nm(p.user_id)):''}</span>${isDir()?`<button type="button" data-delph="${esc(p.id)}">✕</button>`:''}</div>`}).join('')}</div>`:`<p class="muted">${esc(t('noPh'))}</p>`}
 function renderSite(v){
   const s=S.sites.find(x=>x.id===S.siteId);if(!s){v.innerHTML=`<button class="ghost" id="back">${esc(t('back'))}</button><div class="empty">${esc(t('none'))}</div>`;$('back').onclick=()=>location.hash='list';return}
   const inV=myIn(s.id),done=S.pts.filter(p=>p.status==='done').length;
@@ -307,20 +342,22 @@ function renderSite(v){
   <section class="sheet"><div class="h"><span class="num">${esc(s.num)}</span>${badge('st_',s.status)}</div><h2>${esc(s.name)}</h2><div class="muted">${esc(s.address)}</div>
   <div class="kv"><div><span>${esc(t('district'))}</span>${esc(s.district)}</div><div><span>${esc(t('planned'))}</span>${esc(s.planned)}</div><div><span>${esc(t('ptsT'))}</span>${done}/${S.pts.length}</div><div><span>${esc(t('survey'))}</span>${esc(fmtD(s.survey))}</div></div>
   ${s.notes?`<p><span class="sm muted">${esc(t('notes'))}:</span> ${esc(s.notes)}</p>`:''}
-  <div class="here"><b>${inV?esc(t('onSite'))+' '+esc(fmt(inV.at)):esc(t('notOn'))}</b>${inV?`<button id="vOut">${esc(t('leave'))}</button>`:`<button class="pri" id="vIn">${esc(t('imHere'))}</button>`}</div>
+  ${isDir()?'':`<div class="here"><b>${inV?esc(t('onSite'))+' '+esc(fmt(inV.at)):esc(t('notOn'))}</b>${inV?`<button id="vOut">${esc(t('leave'))}</button>`:`<button class="pri" id="vIn">${esc(t('imHere'))}</button>`}</div>`}
   <div class="row" style="margin-top:10px"><button id="cp">${esc(t('copyLink'))}</button>${isDir()?`<button id="edS">${esc(t('editSite'))}</button><button id="arS">${esc(s.archived?t('restore'):t('toArch'))}</button>`:`<span class="sm muted">${esc(t('dirOnly'))}</span>`}</div></section>
+  ${isDir()?ordBlock(s):''}
   <section class="sheet"><h3>${esc(t('ptsT'))} <span class="sm muted">${done}/${S.pts.length}</span><button class="pri" id="addPt">${esc(t('addPt'))}</button></h3>
-  ${S.pts.length?`<table class="stack"><thead><tr><th>${esc(t('pointNo'))}</th><th>${esc(t('cable'))}</th><th>${esc(t('place'))}</th><th>${esc(t('status'))}</th>${isDir()?`<th>${esc(t('edited'))}</th>`:''}</tr></thead><tbody>${S.pts.map((p,i)=>{const n=S.phs.filter(f=>f.point_id===p.id).length;return `<tr class="rb" data-p="${esc(p.id)}" tabindex="0"><td><b>${esc(p.point_no||'—')}</b> <span class="sm muted">#${i+1}${n?' · 📷'+n:''}</span>${p.note?`<div class="sm muted">${esc(p.note)}</div>`:''}</td><td>${esc(p.cable_no||'—')}</td><td>${esc(p.place||'')}</td><td>${badge('ps_',p.status)}</td>${isDir()?`<td class="sm muted">${p.updated_at?esc(fmt(p.updated_at))+' · '+esc(nm(p.updated_by)):''}</td>`:''}</tr>`}).join('')}</tbody></table>`:`<p class="muted">${esc(t('noPts'))}</p>`}</section>
+  ${S.pts.length?`<table class="stack"><thead><tr><th>${esc(t('pointNo'))}</th><th>${esc(t('cable'))}</th><th>${esc(t('place'))}</th><th>${esc(t('status'))}</th></tr></thead><tbody>${S.pts.map((p,i)=>{const n=S.phs.filter(f=>f.point_id===p.id).length;return `<tr class="rb" data-p="${esc(p.id)}" tabindex="0"><td><b>${esc(p.point_no||'—')}</b> <span class="sm muted">#${i+1}${n?' · 📷'+n:''}</span>${p.note?`<div class="sm muted">${esc(p.note)}</div>`:''}</td><td>${esc(p.cable_no||'—')}</td><td>${esc(p.place||'')}</td><td>${badge('ps_',p.status)}</td></tr>`}).join('')}</tbody></table>`:`<p class="muted">${esc(t('noPts'))}</p>`}</section>
   <section class="sheet"><h3>${esc(t('photos'))} <span class="sm muted">${S.phs.length}</span><label class="btn pri" style="margin:0;color:#fff">${esc(t('addPh'))}<input type="file" id="phIn" accept="image/*" multiple hidden></label></h3>${gallery(S.phs)}</section>
-  <section class="sheet"><h3>${esc(t('repT'))}<button class="pri" id="addRep">${esc(t('newRep'))}</button></h3>
+  <section class="sheet" ${isDir()&&!S.reps.length?'hidden':''}><h3>${esc(t('repT'))}<button class="pri" id="addRep">${esc(t('newRep'))}</button></h3>
   ${S.reps.length?S.reps.map(r=>`<div class="entry"><div class="meta">${esc(fmtD(r.work_date))} · ${esc(nm(r.user_id))} · ${esc(fmt(r.created_at))}${isDir()?` · <a href="#" data-delrep="${esc(r.id)}" class="danger">${esc(t('del'))}</a>`:''}</div>${r.done_text?`<p>${esc(r.done_text)}</p>`:''}${r.cables?`<p><span class="muted">${esc(t('repCables'))}:</span> ${esc(r.cables)}</p>`:''}${r.problems?`<p style="color:var(--warn)">${esc(r.problems)}</p>`:''}${gallery(S.phs.filter(p=>p.report_id===r.id)).replace(`<p class="muted">${esc(t('noPh'))}</p>`,'')}</div>`).join(''):`<p class="muted">${esc(t('noRep'))}</p>`}</section>
-  <section class="sheet"><h3>${esc(t(isDir()?'visT':'myVisT'))}</h3>${S.vis.length?`<table><tbody>${S.vis.map(x=>`<tr>${isDir()?`<td>${esc(nm(x.user_id))}</td>`:''}<td>${esc(t('v_'+x.kind))}</td><td class="sm muted" style="white-space:nowrap">${esc(fmt(x.at))}</td></tr>`).join('')}</tbody></table>`:`<p class="muted">${esc(t('noVis'))}</p>`}</section>`;
+  <section class="sheet" ${isDir()&&!S.vis.some(x=>x.kind!=='open')?'hidden':''}><h3>${esc(t(isDir()?'visT':'myVisT'))}</h3>${S.vis.length?`<table><tbody>${S.vis.map(x=>`<tr>${isDir()?`<td>${esc(nm(x.user_id))}</td>`:''}<td>${esc(t('v_'+x.kind))}</td><td class="sm muted" style="white-space:nowrap">${esc(fmt(x.at))}</td></tr>`).join('')}</tbody></table>`:`<p class="muted">${esc(t('noVis'))}</p>`}</section>`;
   $('back').onclick=()=>{location.hash='list'};
   if($('vIn'))$('vIn').onclick=()=>visit(s.id,'in');if($('vOut'))$('vOut').onclick=()=>visit(s.id,'out');
   $('cp').onclick=async()=>{const l=APP_LINK+'#site-'+s.id;try{await navigator.clipboard.writeText(l);toast(t('copied'))}catch(e){toast(l)}};
   if($('edS'))$('edS').onclick=()=>editSite(s);
   if($('arS'))$('arS').onclick=async()=>{try{await setArchived([s.id],!s.archived);await loadList();if(s.archived)await refreshSite();else location.hash='list'}catch(e){fail(e)}};
   $('addPt').onclick=()=>editPoint(null);$('addRep').onclick=()=>newReport(s);
+  if(isDir())ordWire(s);
   $('phIn').onchange=async e=>{const f=[...e.target.files];if(f.length){await upload(f,{});await refreshSite()}};
   v.querySelectorAll('tr.rb').forEach(r=>{const go=()=>editPoint(S.pts.find(p=>p.id===r.dataset.p));r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
   v.querySelectorAll('[data-delph]').forEach(b=>b.onclick=e=>{e.preventDefault();confirm2(b,async()=>{const p=S.phs.find(x=>x.id===b.dataset.delph);await S.sb.storage.from('photos').remove([p.path]);await q(S.sb.from('photos').delete().eq('id',p.id));await refreshSite()})});
@@ -426,6 +463,122 @@ function editPerson(p){
   dialog(h,async fd=>{const m=fd.get('mode');await applyAccess(p.id,m==='all',m==='some'?fd.getAll('s'):[],{name:fd.get('name'),phone:fd.get('phone'),role:fd.get('role')});await loadPeople();render()});
 }
 
+// ---------- Наряд (директор) ----------
+const ordLink=o=>location.origin+location.pathname+'#o='+o.token;
+const crewTxt=o=>[o.brigadier,o.helper].filter(Boolean).join(' + ');
+function ordBlock(s){
+  const o=S.ords[0];const st=o?.state;
+  const phs=o?S.phs.filter(p=>p.order_id===o.id):[];
+  const head=`<h3>${esc(t('ordT'))} ${o?badge('o_',st):''}</h3>`;
+  if(!o)return `<section class="sheet">${head}<button class="pri" id="oSend">${esc(t('ordSend'))}</button></section>`;
+  const data=(st==='submitted'||st==='accepted'||o.brigadier)?`<div class="kv"><div><span>${esc(t('brig'))}</span>${esc(o.brigadier||'—')}</div><div><span>${esc(t('helper'))}</span>${esc(o.helper||'—')}</div><div><span>${esc(t('doneCnt'))}</span>${esc(o.done_count)} / ${esc(s.planned)}</div><div><span>${esc(t('cableM'))}</span>${esc(o.cable_m)}</div></div>
+    ${o.notes?`<p><span class="sm muted">${esc(t('ordNotes'))}:</span> ${esc(o.notes)}</p>`:''}
+    ${Array.from({length:o.done_count},(_,i)=>{const own=phs.filter(p=>p.point_idx===i+1);return `<div class="ordp"><h4>${esc(t('oPoint'))} ${i+1}: ${esc(o.point_names[i]||'—')}</h4>${gallery(own)}</div>`}).join('')}`:'';
+  let acts='';
+  if(st==='submitted')acts=`<button class="pri" id="oAcc">${esc(t('ordAccept'))}</button><button id="oRet">${esc(t('ordReturn'))}</button>`;
+  else if(st==='open'||st==='returned')acts=`<button class="pri" id="oResend">${esc(t('ordResend'))}</button><button id="oCopy">${esc(t('copyLink'))}</button><button id="oDel" class="danger">${esc(t('ordCancel'))}</button>`;
+  else acts=`<button id="oSend">${esc(t('ordNew'))}</button>`;
+  return `<section class="sheet">${head}${st==='open'||st==='returned'?`<p class="muted">${esc(t('ordWait'))}</p>`:''}${st==='returned'&&o.dir_note?`<div class="warn">${esc(o.dir_note)}</div>`:''}${st==='accepted'?`<div class="okbox">${esc(t('ordAccepted'))} ✓</div>`:''}${data}<div class="row" style="margin-top:12px">${acts}</div></section>`;
+}
+function ordWire(s){
+  const o=S.ords[0];
+  const send=async()=>{try{let x=S.ords.find(r=>r.state==='open'||r.state==='returned');if(!x)x=await q(S.sb.from('orders').insert({site_id:s.id}).select('*').single());await refreshSite();sendDialog(s,x)}catch(e){fail(e)}};
+  if($('oSend'))$('oSend').onclick=send;
+  if($('oResend'))$('oResend').onclick=()=>sendDialog(s,o);
+  if($('oCopy'))$('oCopy').onclick=async()=>{const l=ordLink(o);try{await navigator.clipboard.writeText(l);toast(t('copied'))}catch(e){toast(l)}};
+  if($('oDel'))$('oDel').onclick=e=>confirm2(e.currentTarget,async()=>{await q(S.sb.from('orders').delete().eq('id',o.id));await loadList();await refreshSite()});
+  if($('oAcc'))$('oAcc').onclick=async e=>{e.currentTarget.disabled=true;try{await q(S.sb.from('orders').update({state:'accepted',seen:true}).eq('id',o.id));await q(S.sb.from('sites').update({status:'done'}).eq('id',s.id));toast(t('saved'));await loadList();await refreshSite()}catch(err){fail(err)}};
+  if($('oRet'))$('oRet').onclick=()=>dialog(`<h3>${esc(t('ordReturn'))}</h3>`+area('note',t('ordRetNote'),''),async fd=>{await q(S.sb.from('orders').update({state:'returned',seen:true,dir_note:String(fd.get('note')||'').trim()}).eq('id',o.id));await loadList();await refreshSite();setTimeout(()=>sendDialog(s,S.ords[0]),50)});
+}
+async function sendDialog(s,o){
+  try{S.crew=await q(S.sb.from('crew').select('*').eq('active',true).order('name'))}catch(e){S.crew=[]}
+  const txt=t('oSendMsg').replace('{num}',s.num).replace('{name}',s.name).replace('{addr}',s.address||'').replace('{link}',ordLink(o));
+  const wa=ph=>`https://wa.me/${ph?waNum(ph):''}?text=${encodeURIComponent(txt)}`;
+  const d=$('dlg');$('dlgForm').innerHTML=`<h3>${esc(t('ordPick'))}</h3><p class="sm muted">${esc(s.num)} — ${esc(s.name)}</p><div class="list">${S.crew.filter(c=>c.phone).map(c=>`<a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(c.phone))}">${esc(c.name)} · ${esc(c.phone)}</a>`).join('')}<a class="btn" target="_blank" rel="noopener" href="${esc(wa(''))}">${esc(t('ordOther'))}</a><button type="button" id="dCopy">${esc(t('copyLink'))}</button></div><div class="acts"><button type="button" id="dc">${esc(t('cancel'))}</button></div>`;
+  $('dc').onclick=()=>d.close();$('dCopy').onclick=async()=>{const l=ordLink(o);try{await navigator.clipboard.writeText(l);toast(t('copied'))}catch(e){toast(l)}};
+  d.querySelectorAll('a.btn').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>d.close(),300)));
+  d.showModal();
+}
+
+// ---------- Бригада (директор) ----------
+async function loadCrew(){S.crew=await q(S.sb.from('crew').select('*').order('active',{ascending:false}).order('name'))}
+function renderCrew(v){
+  v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button>
+  <section class="sheet"><h3>${esc(t('crewList'))}<button class="pri" id="cAdd">${esc(t('crewAdd'))}</button></h3><p class="muted">${esc(t('crewTxt'))}</p>
+  ${S.crew.length?`<table class="stack"><thead><tr><th>${esc(t('crewName'))}</th><th>${esc(t('phone'))}</th><th></th></tr></thead><tbody>${S.crew.map(c=>`<tr class="rb" data-c="${esc(c.id)}" tabindex="0"><td><b>${esc(c.name)}</b></td><td>${esc(c.phone||'—')}</td><td class="sm muted">${c.active?'':esc(t('inactive'))}</td></tr>`).join('')}</tbody></table>`:`<p class="muted">${esc(t('none'))}</p>`}</section>
+  <section class="sheet"><form id="myph"><label for="mp">${esc(t('myPhone'))}</label><div class="row"><input id="mp" type="tel" value="${esc(S.me.phone||'')}" style="flex:1 1 200px;width:auto"><button class="pri">${esc(t('save'))}</button></div></form></section>`;
+  $('back').onclick=()=>{location.hash='admin'};$('cAdd').onclick=()=>editCrew(null);
+  v.querySelectorAll('tr.rb').forEach(r=>{const go=()=>editCrew(S.crew.find(c=>c.id===r.dataset.c));r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
+  $('myph').onsubmit=async e=>{e.preventDefault();try{const phone=$('mp').value.trim();await q(S.sb.from('profiles').update({phone}).eq('id',S.user.id));S.me.phone=phone;toast(t('saved'))}catch(err){fail(err)}};
+}
+function editCrew(c){
+  const h=`<h3>${esc(c?c.name:t('crewAdd'))}</h3>`+fld('name',t('crewName'),c?.name,'text','required maxlength="80"')+fld('phone',t('phone'),c?.phone,'tel')+(c?`<label class="chk"><input type="checkbox" name="off" ${c.active?'':'checked'}>${esc(t('inactive'))}</label>`:'');
+  dialog(h,async fd=>{const o={name:String(fd.get('name')).trim(),phone:String(fd.get('phone')||'').trim()||null,active:!fd.get('off')};
+    if(c)await q(S.sb.from('crew').update(o).eq('id',c.id));else await q(S.sb.from('crew').insert(o));await loadCrew();render()},
+    c?async()=>{await q(S.sb.from('crew').delete().eq('id',c.id));await loadCrew();render()}:null);
+}
+
+// ---------- Наряд для бригадира (по ссылке, без входа) ----------
+const O={token:null,d:null,prev:{},up:{}};
+const oKey=()=>'ord_'+O.token;
+function oLocal(){try{localStorage.setItem(oKey(),JSON.stringify({brigadier:O.d.brigadier,helper:O.d.helper,done_count:O.d.done_count,cable_m:O.d.cable_m,notes:O.d.notes,point_names:O.d.point_names}))}catch(e){}}
+async function orderStart(token){
+  O.token=token;chrome();$('view').innerHTML=`<div class="empty muted">…</div>`;
+  try{const {data,error}=await S.sb.rpc('order_get',{p_token:token});if(error)throw error;O.d=data}catch(e){O.d=null;O.err=e}
+  if(O.d&&(O.d.state==='open'||O.d.state==='returned')){try{const l=JSON.parse(localStorage.getItem(oKey())||'null');if(l)Object.assign(O.d,l)}catch(e){}
+    if(!O.d.done_count)O.d.done_count=Number(O.d.site.planned)||1}
+  renderOrder();
+}
+function oCheck(){
+  const d=O.d;if(d.crew.length?!d.crew.includes(d.brigadier):!String(d.brigadier||'').trim())return t('oNeedBrig');
+  if(!(d.done_count>=1))return t('oNeedCnt');
+  for(let i=1;i<=d.done_count;i++){if(!String(d.point_names[i-1]||'').trim())return t('oNeedName').replace('{i}',i);if(!d.photos.some(p=>p.idx===i))return t('oNeedPh').replace('{i}',i)}
+  return '';
+}
+function oData(){const d=O.d;return {brigadier:d.brigadier||'',helper:d.helper||'',done_count:d.done_count,cable_m:Number(d.cable_m)||0,notes:d.notes||'',point_names:Array.from({length:d.done_count},(_,i)=>d.point_names[i]||'')}}
+function renderOrder(){
+  chrome();const v=$('view');const d=O.d;
+  if(!d){v.innerHTML=`<div class="empty">${esc(t('oBad'))}</div>`;return}
+  const s=d.site;const open=d.state==='open'||d.state==='returned';
+  const nav=s.address?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}">📍 ${esc(t('oNav'))}</a>`:'';
+  const head=`<section class="sheet"><div class="sm muted">${esc(t('oHello'))}</div><div class="h"><span class="num">${esc(s.num)}</span><span class="nm">${esc(s.name)}</span></div><div class="muted">${esc(s.address||'')}</div>
+    <div class="kv"><div><span>${esc(t('district'))}</span>${esc(s.district||'—')}</div><div><span>${esc(t('planned'))}</span>${esc(s.planned)}</div></div>${s.notes?`<p><span class="sm muted">${esc(t('notes'))}:</span> ${esc(s.notes)}</p>`:''}<div class="row" style="margin-top:10px">${nav}</div></section>`;
+  if(!open){
+    const msg=t('oDoneMsg').replace('{num}',s.num).replace('{name}',s.name).replace('{crew}',crewTxt(d)).replace('{n}',d.done_count).replace('{m}',d.cable_m);
+    v.innerHTML=head+`<div class="okbox"><h2 style="margin:0 0 6px">${esc(d.state==='accepted'?t('ordAccepted')+' ✓':t('oSent'))}</h2><p class="muted">${esc(t('oSentTxt'))}</p>
+      <p>${esc(t('brig'))}: <b>${esc(crewTxt(d))}</b> · ${esc(t('doneCnt'))}: <b>${esc(d.done_count)}</b> · ${esc(t('cableM'))}: <b>${esc(d.cable_m)}</b></p>
+      ${d.state==='submitted'?`<a class="btn wa" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${esc(d.dir_phone?waNum(d.dir_phone):'')}?text=${esc(encodeURIComponent(msg))}">${esc(t('oNotify'))}</a>`:''}</div>`;
+    return}
+  const sel=(id,val,first)=>d.crew.length?`<select id="${id}"><option value="">${esc(first)}</option>${d.crew.map(n=>`<option ${n===val?'selected':''}>${esc(n)}</option>`).join('')}</select>`:`<input id="${id}" value="${esc(val||'')}" maxlength="80">`;
+  v.innerHTML=head+(d.state==='returned'?`<div class="warn"><b>${esc(t('oReturned'))}</b>${d.dir_note?': '+esc(d.dir_note):''}</div>`:'')+
+  `<section class="sheet"><label for="oB">${esc(t('brig'))}</label>${sel('oB',d.brigadier,t('oChoose'))}<label for="oH">${esc(t('helper'))}</label>${sel('oH',d.helper,t('oNoHelper'))}
+   <div class="row" style="align-items:flex-end"><div style="flex:1 1 140px"><label for="oN">${esc(t('doneCnt'))}</label><input id="oN" type="number" inputmode="numeric" min="1" max="200" value="${esc(d.done_count)}"></div>
+   <div style="flex:1 1 140px"><label for="oC">${esc(t('cableM'))}</label><input id="oC" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(d.cable_m||'')}"></div></div></section>
+  <section class="sheet">${Array.from({length:d.done_count},(_,k)=>{const i=k+1;const own=d.photos.filter(p=>p.idx===i);return `<div class="ordp"><h4>${esc(t('oPoint'))} ${i}</h4>
+    <label for="oP${i}">${esc(t('pointName'))}</label><input id="oP${i}" data-pn="${i}" value="${esc(d.point_names[k]||'')}" maxlength="100">
+    <div class="thumbs">${own.map(p=>`<div class="ph">${O.prev[p.id]?`<img src="${esc(O.prev[p.id])}" alt="">`:`<span style="position:static;display:grid;place-items:center;height:100%;background:none;color:var(--ink);font-size:28px">📷</span>`}<button type="button" data-dp="${esc(p.id)}">✕</button></div>`).join('')}${O.up[i]?`<div class="ph" style="display:grid;place-items:center">…</div>`:''}</div>
+    <label class="btn pri phbtn">📷 ${esc(t('oTakePh'))}<input type="file" accept="image/*" capture="environment" data-ph="${i}"></label></div>`}).join('')}</section>
+  <section class="sheet"><label for="oT" style="margin-top:0">${esc(t('ordNotes'))}</label><textarea id="oT" maxlength="3000">${esc(d.notes||'')}</textarea>
+   <div class="err" id="oErr"></div><div class="acts"><button id="oSave">${esc(t('oSave'))}</button><button class="pri" id="oSub">${esc(t('oSubmit'))}</button></div></section>`;
+  const on=(id,f)=>{const e=$(id);e.oninput=e.onchange=()=>{f(e.value);oLocal()}};
+  on('oB',x=>d.brigadier=x);on('oH',x=>d.helper=x);on('oC',x=>d.cable_m=x);on('oT',x=>d.notes=x);
+  $('oN').onchange=()=>{const n=Math.max(1,Math.min(200,parseInt($('oN').value,10)||1));d.done_count=n;oLocal();renderOrder()};
+  v.querySelectorAll('[data-pn]').forEach(e=>e.oninput=()=>{d.point_names[e.dataset.pn-1]=e.value;oLocal()});
+  v.querySelectorAll('[data-ph]').forEach(inp=>inp.onchange=async()=>{const i=Number(inp.dataset.ph);const files=[...inp.files];if(!files.length)return;O.up[i]=(O.up[i]||0)+1;renderOrder();
+    for(const f of files){try{const {blob,ext,type}=await shrink(f);const path=`o/${O.token}/${crypto.randomUUID()}.${ext}`;
+      const up=await S.sb.storage.from('photos').upload(path,blob,{contentType:type});if(up.error)throw up.error;
+      const {data,error}=await S.sb.rpc('order_add_photo',{p_token:O.token,p_path:path,p_idx:i});if(error)throw error;
+      d.photos.push({id:data,idx:i});O.prev[data]=URL.createObjectURL(blob)}catch(e){console.error(e);toast(navigator.onLine===false?t('oNoNet'):t('err')+': '+(e?.message||e))}}
+    O.up[i]--;renderOrder()});
+  v.querySelectorAll('[data-dp]').forEach(b=>b.onclick=e=>{e.preventDefault();confirm2(b,async()=>{const {error}=await S.sb.rpc('order_del_photo',{p_token:O.token,p_id:b.dataset.dp});if(error)throw error;d.photos=d.photos.filter(p=>p.id!==b.dataset.dp);renderOrder()})});
+  const save=async submit=>{const er=submit?oCheck():'';$('oErr').textContent=er;if(er)return;
+    const bs=[$('oSave'),$('oSub')];bs.forEach(b=>b.disabled=true);
+    try{const {data,error}=await S.sb.rpc('order_save',{p_token:O.token,p_data:oData(),p_submit:submit});if(error)throw error;
+      O.d=data;if(submit){try{localStorage.removeItem(oKey())}catch(e){}}else{toast(t('oDraft'))}renderOrder();window.scrollTo(0,0)}
+    catch(e){$('oErr').textContent=e?.message||String(e);bs.forEach(b=>b.disabled=false)}};
+  $('oSave').onclick=()=>save(false);$('oSub').onclick=()=>save(true);
+}
+
 // ---------- Log (director) ----------
 function renderLog(v){
   v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button><section class="sheet"><h3>${esc(t('log'))}</h3>
@@ -434,7 +587,7 @@ function renderLog(v){
 }
 // ---------- Admin menu ----------
 function renderAdmin(v){
-  const tiles=[['import','impT','admImpD'],['export','expT','admExpD'],['archive','archT','admArchD'],['people','people','admPplD'],['log','log','admLogD']];
+  const tiles=[['import','impT','admImpD'],['export','expT','admExpD'],['archive','archT','admArchD'],['crew','crewList','admCrewD']];
   v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button><div class="list">${tiles.map(([h,a,b])=>`<button class="site" data-h="${h}"><div class="nm">${esc(t(a))}</div><div class="sm muted">${esc(t(b))}</div></button>`).join('')}</div>`;
   $('back').onclick=()=>{location.hash='list'};
   v.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.h});
@@ -527,18 +680,19 @@ async function exportSites(ids,withPhotos){
   const [sites,pts,reps,phs,vis]=await Promise.all([q(S.sb.from('sites').select('*').in('id',ids)),q(S.sb.from('points').select('*').in('site_id',ids).order('ord')),
     q(S.sb.from('reports').select('*').in('site_id',ids).order('created_at')),q(S.sb.from('photos').select('*').in('site_id',ids).order('created_at')),
     q(S.sb.from('visits').select('*').in('site_id',ids).neq('kind','open').order('at'))]);
+  const ords=await q(S.sb.from('orders').select('*').in('site_id',ids).in('state',['submitted','accepted']).order('created_at'));const lastOrd={};for(const o of ords)lastOrd[o.site_id]=o;
   sites.sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
   const lastRep={};for(const r of reps)lastRep[r.site_id]=r.work_date;
   // итог — в том же порядке столбцов и с теми же заголовками, что и файл заказчика; даты — настоящие даты Excel
   const xD=v=>{if(!v)return '';const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d?new Date(y,m-1,d):''};
-  const sum=[[t('num'),t('district'),t('siteName'),t('address'),t('planned'),t('survey'),t('stExec'),t('notes'),t('pts'),t('doneAt'),t('photoN')]];
-  const P=[[t('num'),t('name'),'#',t('pointNo'),t('cable'),t('place'),t('status'),t('note'),t('photoN'),t('edited'),'']];
+  const sum=[[t('num'),t('district'),t('siteName'),t('address'),t('planned'),t('survey'),t('stExec'),t('notes'),t('pts'),t('doneAt'),t('photoN'),t('crewT'),t('cableM'),t('ordNotes')]];
+  const P=[[t('num'),t('name'),'#',t('pointNo'),t('cable'),t('place'),t('status'),t('note'),t('photoN')]];
   const Rp=[[t('num'),t('name'),t('date'),t('repDone'),t('repCables'),t('repProb'),'']];
   const V=[[t('num'),t('name'),t('date'),t('status'),'']];
   const sm=Object.fromEntries(sites.map(s=>[s.id,s]));const zip=withPhotos?new JSZip():null;const jobs=[];
   for(const s of sites){const sp=pts.filter(p=>p.site_id===s.id);const dir=safeName(s.num+' '+s.name);
-    sum.push([s.num,s.district,s.name,s.address,Number(s.planned)||0,xD(s.survey),t('st_'+s.status),s.notes||'',`${sp.filter(p=>p.status==='done').length}/${sp.length}`,xD(lastRep[s.id]||s.archived_at),phs.filter(f=>f.site_id===s.id).length]);
-    sp.forEach((p,i)=>{const own=phs.filter(f=>f.point_id===p.id);P.push([s.num,s.name,i+1,p.point_no,p.cable_no,p.place,t('ps_'+p.status),p.note,own.length,fmt(p.updated_at),nm(p.updated_by)]);
+    sum.push([s.num,s.district,s.name,s.address,Number(s.planned)||0,xD(s.survey),t('st_'+s.status),s.notes||'',`${sp.filter(p=>p.status==='done').length}/${sp.length}`,xD(lastOrd[s.id]?.submitted_at||lastRep[s.id]||s.archived_at),phs.filter(f=>f.site_id===s.id).length,lastOrd[s.id]?crewTxt(lastOrd[s.id]):'',lastOrd[s.id]?Number(lastOrd[s.id].cable_m):'',lastOrd[s.id]?.notes||'']);
+    sp.forEach((p,i)=>{const own=phs.filter(f=>f.point_id===p.id);P.push([s.num,s.name,i+1,p.point_no,p.cable_no,p.place,t('ps_'+p.status),p.note,own.length]);
       own.forEach((f,k)=>jobs.push([f.path,`${dir}/${safeName((p.point_no||t('pt')+' '+(i+1)))}${own.length>1?'_'+(k+1):''}.${f.path.split('.').pop()}`]))});
     phs.filter(f=>f.site_id===s.id&&!f.point_id).forEach((f,k)=>jobs.push([f.path,`${dir}/${safeName(t('photos'))}_${k+1}.${f.path.split('.').pop()}`]));
   }
@@ -546,7 +700,7 @@ async function exportSites(ids,withPhotos){
   for(const x of vis)V.push([sm[x.site_id]?.num,sm[x.site_id]?.name,fmt(x.at),t('v_'+x.kind),nm(x.user_id)]);
   const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:lang==='he'}]};
   const add=(aoa,name)=>{const ws=XLSX.utils.aoa_to_sheet(aoa,{dateNF:'dd/mm/yyyy'});ws['!cols']=aoa[0].map((_,c)=>({wch:Math.min(45,Math.max(6,...aoa.map(r=>r[c] instanceof Date?11:String(r[c]??'').length))+2)}));XLSX.utils.book_append_sheet(wb,ws,name)};
-  add(sum,t('sumT'));add(P,t('ptsT'));add(Rp,t('repT').slice(0,31));add(V,t('visitsT'));
+  add(sum,t('sumT'));add(P,t('ptsT'));if(Rp.length>1)add(Rp,t('repT').slice(0,31));if(V.length>1)add(V,t('visitsT'));
   const xbuf=XLSX.write(wb,{bookType:'xlsx',type:'array'});const base='objects2026_'+today();
   if(!withPhotos){saveBlob(new Blob([xbuf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),base+'.xlsx');return}
   zip.file(base+'.xlsx',xbuf);
@@ -557,14 +711,15 @@ async function exportSites(ids,withPhotos){
 }
 
 // ---------- Start ----------
-$('bLang').onclick=()=>{lang=lang==='he'?'ru':'he';try{localStorage.setItem('lang',lang)}catch(e){}if(S.me)render();else if(!S.user&&S.sb)renderAuth();else chrome()};
+$('bLang').onclick=()=>{lang=lang==='he'?'ru':'he';try{localStorage.setItem('lang',lang)}catch(e){}if(O.token)renderOrder();else if(S.me)render();else if(!S.user&&S.sb)renderAuth();else chrome()};
 $('home').onclick=()=>{location.hash='list'};$('bAdmin').onclick=()=>{location.hash='admin'};
 $('bOut').onclick=async()=>{await S.sb.auth.signOut()};
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#o=')||O.token)location.reload();else route()});
 (async()=>{
   const C=window.APP_CONFIG||{};
   if(!C.url||!C.key||!window.supabase){chrome();$('view').innerHTML=`<div class="empty">${esc(t('setup'))}</div>`;return}
   S.sb=window.supabase.createClient(C.url,C.key);
+  const om=location.hash.match(/^#o=([a-f0-9]{32,80})$/);if(om){$('home').onclick=null;await orderStart(om[1]);return}
   let busy=false;
   const start=async session=>{
     if(busy)return;busy=true;
