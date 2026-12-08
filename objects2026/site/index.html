@@ -66,6 +66,18 @@ tr.rb{cursor:pointer}tr.rb:hover td{background:var(--soft)}
 .ph span{position:absolute;inset-inline:0;bottom:0;background:#000a;color:#fff;font-size:12px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph button{position:absolute;top:4px;inset-inline-end:4px;min-height:30px;padding:0 8px;background:#000a;color:#fff;border:0}
 .chk{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--ink);font-size:15px}.chk input{width:22px;min-height:22px}
+/* рабочее место директора */
+.wtab th[data-k]{cursor:pointer;white-space:nowrap;user-select:none}.wtab th[data-k]:hover{color:var(--ink)}.wtab th .ar{color:var(--acc)}
+.wtab td.c,.wtab th.c{width:40px;padding-inline-end:0}.wtab input[type=checkbox]{width:22px;min-height:22px;margin:0;cursor:pointer}
+.wtab tbody tr{cursor:pointer}.wtab tbody tr:hover td{background:var(--soft)}.wtab tr.on td{background:var(--soft)}
+.wtab .pbar{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px;min-width:60px}.wtab .pbar i{display:block;height:100%;background:var(--ok)}
+.msort{display:none}@media(max-width:600px){.bar .msort{display:block;flex:1 1 100%;width:100%}}
+.selbar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--slate);color:#fff;border-radius:14px;padding:10px 12px;margin-top:12px;box-shadow:0 8px 24px #0004}
+.selbar button{background:transparent;color:#fff;border-color:#ffffff55}.selbar .pri{background:var(--acc);border-color:var(--acc)}
+@media(max-width:600px){.wtab.stack tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"num st c" "nm nm nm" "dist dt dt" "pts pts pts" "last last last";gap:2px 10px;padding:12px 0}
+.wtab.stack td{padding:0!important;background:none!important}.wtab.stack tr.on{background:var(--soft);border-radius:10px}.wtab.stack td::before{display:none!important}
+.wtab.stack td:nth-child(1){grid-area:c}.wtab.stack td:nth-child(2){grid-area:num}.wtab.stack td:nth-child(3){grid-area:dist;font-size:14px;color:var(--mute)}.wtab.stack td:nth-child(4){grid-area:nm}.wtab.stack td:nth-child(5){grid-area:pts}.wtab.stack td:nth-child(6){grid-area:dt;font-size:14px;color:var(--mute);text-align:end}.wtab.stack td:nth-child(7){grid-area:st}.wtab.stack td:nth-child(8){grid-area:last}.wtab.stack td:nth-child(8) br{display:none}.wtab.stack .w2::before{content:' · '}
+.selbar button{min-height:40px;padding:0 10px}}
 .sites-chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 12px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
 .auth{max-width:420px;margin:8vh auto;padding:0 16px}
 .tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{flex:1}.tabs .on{background:var(--slate);color:#fff;border-color:var(--slate)}
@@ -121,7 +133,7 @@ impErr:'Не нашёл в файле нужные столбцы. Нужны х
 expT:'Выгрузка выполненных',expTxt:'Отметьте объекты — получите готовый Excel-отчёт (и фото) для заказчика. Потом уберите их в архив, чтобы не мешали в списке.',
 expX:'Скачать Excel',expZ:'Excel + фото (ZIP)',toArch:'Убрать в архив',archT:'Архив',archTxt:'Объекты в архиве не видны рабочим. Их можно снова выгрузить или вернуть в работу.',restore:'Вернуть в работу',
 selDone:'Выбрать все готовые',selAll:'Выбрать все',selNone:'Снять',preparing:'Готовлю файл…',selected:'Выбрано',photoN:'Фото',sumT:'Итог',visitsT:'Визиты',doneAt:'Дата выполнения',
-admImpD:'Новые заказы и изменения количества работ',admExpD:'Отчёт для заказчика и уборка выполненных',admArchD:'Убранные объекты',admPplD:'Пригласить рабочих, доступ к объектам',admLogD:'Кто когда был на объектах',pick:'Сначала отметьте объекты'},
+worksT:'Список работ',sortBy:'Сортировать',admImpD:'Новые заказы и изменения количества работ',admExpD:'Отчёт для заказчика и уборка выполненных',admArchD:'Убранные объекты',admPplD:'Пригласить рабочих, доступ к объектам',admLogD:'Кто когда был на объектах',pick:'Сначала отметьте объекты'},
 he:{app:'אתרים 2026',people:'אנשים',log:'יומן',out:'יציאה',login:'כניסה',register:'הרשמה',email:'אימייל',pass:'סיסמה (6 תווים לפחות)',yourName:'השם שלך',enter:'כניסה',signup:'הרשמה',checkMail:'בדוק את האימייל ואשר אותו, ואז היכנס.',
 pending:'ממתין לאישור',pendingTxt:'נרשמת. המנהל צריך לפתוח לך גישה — עדכן אותו.',blocked:'הגישה חסומה',noSites:'עדיין לא נפתח לך אף אתר. עדכן את המנהל.',
 search:'חיפוש: שם, כתובת, מספר',allD:'כל המחוזות',allS:'כל הסטטוסים',sites:'אתרים',pts:'נקודות בוצעו',waiting:'ממתינים',none:'לא נמצא',
@@ -146,7 +158,7 @@ impErr:'לא נמצאו העמודות הדרושות. צריך לפחות «מ�
 expT:'ייצוא אתרים שבוצעו',expTxt:'סמן אתרים — תקבל דוח אקסל מוכן (ותמונות) ללקוח. אחר כך העבר אותם לארכיון כדי שלא יפריעו ברשימה.',
 expX:'הורד אקסל',expZ:'אקסל + תמונות (ZIP)',toArch:'העבר לארכיון',archT:'ארכיון',archTxt:'אתרים בארכיון לא מוצגים לעובדים. אפשר לייצא שוב או להחזיר לעבודה.',restore:'החזר לעבודה',
 selDone:'בחר את כל שבוצעו',selAll:'בחר הכל',selNone:'נקה',preparing:'מכין קובץ…',selected:'נבחרו',photoN:'תמונות',sumT:'סיכום',visitsT:'ביקורים',doneAt:'תאריך ביצוע',
-admImpD:'הזמנות חדשות ושינוי כמויות',admExpD:'דוח ללקוח וניקוי אתרים שבוצעו',admArchD:'אתרים שהועברו לארכיון',admPplD:'הזמנת עובדים והרשאות',admLogD:'מי היה מתי באתרים',pick:'קודם סמן אתרים'}};
+worksT:'רשימת עבודות',sortBy:'מיון',admImpD:'הזמנות חדשות ושינוי כמויות',admExpD:'דוח ללקוח וניקוי אתרים שבוצעו',admArchD:'אתרים שהועברו לארכיון',admPplD:'הזמנת עובדים והרשאות',admLogD:'מי היה מתי באתרים',pick:'קודם סמן אתרים'}};
 let lang;try{lang=localStorage.getItem('lang')}catch(e){}
 if(!lang)lang=(navigator.language||'').startsWith('he')?'he':'ru';
 const t=k=>T[lang][k]??T.ru[k]??k;
@@ -157,7 +169,7 @@ const fmt=v=>{if(!v)return'—';const d=new Date(v);return d.toLocaleDateString(
 const fmtD=s=>{if(!s)return'—';const [y,m,d]=String(s).slice(0,10).split('-');return d?`${d}.${m}.${y}`:s};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const APP_LINK=location.origin+location.pathname;
-const S={sb:null,user:null,me:null,sites:[],counts:{},last:{},names:{},view:'list',siteId:null,pts:[],reps:[],phs:[],urls:{},vis:[],myVis:[],people:[],invites:[],acc:[],log:[],q:'',d:'',s:''};
+const S={sb:null,user:null,me:null,sites:[],counts:{},last:{},names:{},view:'list',siteId:null,pts:[],reps:[],phs:[],urls:{},vis:[],myVis:[],people:[],invites:[],acc:[],log:[],q:'',d:'',s:'',lsel:new Set(),sort:{k:'num',dir:1}};
 const isDir=()=>S.me?.role==='director';
 function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2800)}
 const nm=id=>id&&S.names[id]?S.names[id]:t('someone');
@@ -240,6 +252,7 @@ function logOpen(id){if(openOnce[id]&&Date.now()-openOnce[id]<600000)return;open
 function renderList(v){
   const all=S.sites.filter(s=>!s.archived);
   if(!all.length){v.innerHTML=`<div class="empty">${esc(isDir()?t('impTxt'):t('noSites'))}${isDir()?`<p><button class="pri" id="goImp">${esc(t('impT'))}</button> <button id="addSite">${esc(t('addSite'))}</button></p>`:''}</div>`;if($('addSite')){$('addSite').onclick=()=>editSite(null);$('goImp').onclick=()=>{location.hash='import'}}return}
+  if(isDir())return renderDirList(v,all);
   const qq=S.q.trim().toLowerCase();const ds=[...new Set(all.map(s=>s.district).filter(Boolean))].sort();
   const list=all.filter(s=>(!S.d||s.district===S.d)&&(!S.s||s.status===S.s)&&(!qq||[s.num,s.name,s.address,s.district].join(' ').toLowerCase().includes(qq))).sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
   let pd=0,pt=0;for(const s of all){const c=S.counts[s.id];if(c){pd+=c.d;pt+=c.n}}
@@ -250,6 +263,38 @@ function renderList(v){
   $('fd').onchange=e=>{S.d=e.target.value;render()};$('fs').onchange=e=>{S.s=e.target.value;render()};
   if($('addSite'))$('addSite').onclick=()=>editSite(null);
   v.querySelectorAll('.site').forEach(b=>b.onclick=()=>{location.hash='site-'+b.dataset.id});
+}
+
+// ---------- Рабочее место директора: список работ из Excel ----------
+const SORTS={num:s=>s.num,district:s=>s.district||'',name:s=>s.name||'',pts:s=>{const c=S.counts[s.id];return c&&c.n?c.d/c.n:-1},survey:s=>s.survey||'',status:s=>({pending:0,progress:1,done:2})[s.status]??0,last:s=>S.last[s.id]?.at||''};
+function renderDirList(v,all){
+  const qq=S.q.trim().toLowerCase();const ds=[...new Set(all.map(s=>s.district).filter(Boolean))].sort();
+  const {k,dir}=S.sort;const key=SORTS[k]||SORTS.num;
+  const list=all.filter(s=>(!S.d||s.district===S.d)&&(!S.s||s.status===S.s)&&(!qq||[s.num,s.name,s.address,s.district].join(' ').toLowerCase().includes(qq)))
+    .sort((a,b)=>{const x=key(a),y=key(b);return dir*(typeof x==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))||String(a.num).localeCompare(String(b.num),undefined,{numeric:true})});
+  for(const id of [...S.lsel])if(!all.some(s=>s.id===id))S.lsel.delete(id);
+  let pd=0,pt=0;for(const s of all){const c=S.counts[s.id];if(c){pd+=c.d;pt+=c.n}}
+  const th=(kk,l)=>`<th data-k="${kk}">${esc(t(l))}${k===kk?` <span class="ar">${dir>0?'▲':'▼'}</span>`:''}</th>`;
+  const allOn=list.length&&list.every(s=>S.lsel.has(s.id));
+  v.innerHTML=`<div class="stats"><div class="stat"><b>${all.length}</b><span class="sm muted">${esc(t('sites'))}</span></div><div class="stat"><b>${pd}/${pt}</b><span class="sm muted">${esc(t('pts'))}</span></div><div class="stat"><b>${all.filter(s=>s.status!=='done').length}</b><span class="sm muted">${esc(t('waiting'))}</span></div></div>
+  <section class="sheet"><h3>${esc(t('worksT'))} <span class="row"><button class="pri" id="goImp">${esc(t('impT'))}</button><button id="addSite">${esc(t('addSite'))}</button></span></h3>
+  <div class="bar"><input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(S.q)}"><select id="fd"><option value="">${esc(t('allD'))}</option>${ds.map(d=>`<option ${d===S.d?'selected':''}>${esc(d)}</option>`).join('')}</select><select id="fs"><option value="">${esc(t('allS'))}</option>${['pending','progress','done'].map(x=>`<option value="${x}" ${x===S.s?'selected':''}>${esc(t('st_'+x))}</option>`).join('')}</select><select id="msort" class="msort" aria-label="${esc(t('sortBy'))}">${[['num','num'],['district','district'],['name','name'],['pts','ptsT'],['survey','survey'],['status','status'],['last','lastv']].flatMap(([kk,l])=>[1,-1].map(d=>`<option value="${kk}:${d}" ${k===kk&&dir===d?'selected':''}>${esc(t('sortBy'))}: ${esc(t(l))} ${d>0?'▲':'▼'}</option>`)).join('')}</select></div>
+  ${list.length?`<table class="stack wtab"><thead><tr><th class="c"><input type="checkbox" id="selAll" ${allOn?'checked':''} aria-label="${esc(t('selAll'))}"></th>${th('num','num')}${th('district','district')}${th('name','name')}${th('pts','ptsT')}${th('survey','survey')}${th('status','status')}${th('last','lastv')}</tr></thead><tbody>
+  ${list.map(s=>{const c=S.counts[s.id]||{d:0,n:0},p=c.n?Math.round(100*c.d/c.n):0,l=S.last[s.id],on=S.lsel.has(s.id);return `<tr data-id="${esc(s.id)}" class="${on?'on':''}"><td class="c"><input type="checkbox" data-sel="${esc(s.id)}" ${on?'checked':''} aria-label="${esc(s.num)}"></td><td><b class="num">${esc(s.num)}</b></td><td>${esc(s.district)}</td><td><b>${esc(s.name)}</b>${s.address?`<div class="sm muted">${esc(s.address)}</div>`:''}</td><td>${c.d}/${c.n}${c.n!==Number(s.planned)?` <span class="sm muted">(${esc(t('planned'))} ${esc(s.planned)})</span>`:''}<div class="pbar"><i style="width:${p}%"></i></div></td><td>${esc(fmtD(s.survey))}</td><td>${badge('st_',s.status)}</td><td class="sm muted">${l?esc(fmt(l.at))+'<br><span class="w2">'+esc(nm(l.user_id))+'</span>':''}</td></tr>`}).join('')}</tbody></table>`:`<div class="empty muted">${esc(t('none'))}</div>`}</section>
+  ${S.lsel.size?`<div class="selbar"><span>${esc(t('selected'))}: <b>${S.lsel.size}</b></span><button class="pri" id="lX">${esc(t('expX'))}</button><button id="lZ">${esc(t('expZ'))}</button><button id="lA">${esc(t('toArch'))}</button><button id="lN" style="margin-inline-start:auto">${esc(t('selNone'))}</button></div>`:''}`;
+  const qi=$('q');qi.oninput=()=>{S.q=qi.value;const p=qi.selectionStart;renderDirList(v,all);const n=$('q');n.focus();n.setSelectionRange(p,p)};
+  $('fd').onchange=e=>{S.d=e.target.value;render()};$('fs').onchange=e=>{S.s=e.target.value;render()};
+  $('goImp').onclick=()=>{location.hash='import'};$('addSite').onclick=()=>editSite(null);
+  $('msort').onchange=e=>{const [kk,d]=e.target.value.split(':');S.sort={k:kk,dir:Number(d)};renderDirList(v,all)};
+  v.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{const kk=h.dataset.k;S.sort=S.sort.k===kk?{k:kk,dir:-S.sort.dir}:{k:kk,dir:1};renderDirList(v,all)});
+  if($('selAll'))$('selAll').onchange=e=>{for(const s of list)e.target.checked?S.lsel.add(s.id):S.lsel.delete(s.id);renderDirList(v,all)};
+  v.querySelectorAll('[data-sel]').forEach(c=>{c.onclick=e=>e.stopPropagation();c.onchange=()=>{c.checked?S.lsel.add(c.dataset.sel):S.lsel.delete(c.dataset.sel);renderDirList(v,all)}});
+  v.querySelectorAll('tbody tr[data-id]').forEach(r=>r.onclick=e=>{if(e.target.closest('td.c'))return;location.hash='site-'+r.dataset.id});
+  const go=fn=>async e=>{const b=e.currentTarget;b.disabled=true;try{await fn([...S.lsel])}catch(err){fail(err)}b.disabled=false};
+  if($('lX')){$('lX').onclick=go(ids=>exportSites(ids,false));$('lZ').onclick=go(ids=>exportSites(ids,true));
+    $('lA').onclick=e=>confirm2(e.currentTarget,async()=>{await setArchived([...S.lsel],true);toast(t('saved'));S.lsel=new Set();await loadList();render()});
+    $('lN').onclick=()=>{S.lsel=new Set();renderDirList(v,all)}}
+  v.querySelectorAll('td.c').forEach(td=>td.onclick=e=>{if(e.target.tagName!=='INPUT'){const c=td.querySelector('input');c.click()}});
 }
 
 // ---------- Site ----------
