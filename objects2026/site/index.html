@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#22313d">
+<title>Объекты 2026</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Объекты 2026">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="Объекты 2026">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#12161a);--card:light-dark(#fff,#1b2126);--ink:light-dark(#18222b,#e8ecef);--mute:light-dark(#5d6973,#9aa6b0);--line:light-dark(#dfe3e6,#2c353d);--acc:#f26b1d;--ok:light-dark(#1f7a4d,#4cc38a);--warn:light-dark(#b4231d,#ff7b72);--slate:#22313d;--soft:light-dark(#fdf0e7,#2a2119)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:inherit}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:500}
+.wa{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.ghost{background:transparent}.danger{color:var(--warn)}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+.wrap{max-width:980px;margin:0 auto;padding:16px max(4vw,14px,env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(4vw,14px,env(safe-area-inset-left))}
+.muted{color:var(--mute)}.sm{font-size:14px}
+.top{position:sticky;top:0;z-index:5;background:var(--slate);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px,env(safe-area-inset-right)) 10px max(4vw,14px,env(safe-area-inset-left));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:20px;margin:0;font-weight:700;flex:1 1 auto;white-space:nowrap;display:flex;align-items:center;gap:10px;cursor:pointer}
+.top h1 i{width:14px;height:22px;background:var(--acc);border-radius:3px;display:inline-block}
+.top button{background:transparent;color:#fff;border-color:#ffffff40;min-height:40px;padding:0 10px}
+.top .who{font-size:14px;opacity:.85;width:100%;order:9}
+@media(min-width:700px){.top .who{width:auto;order:0}}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.bar input{flex:1 1 220px}.bar select{flex:0 1 180px;width:auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.stat b{display:block;font-size:24px;line-height:1.1}
+.list{display:grid;gap:10px}
+.site{display:block;text-align:start;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:0}
+.site:hover{border-color:var(--acc)}
+.h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.num{font-weight:700;color:var(--acc);white-space:nowrap}.nm{font-size:18px;font-weight:500;flex:1}
+.prog{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;background:var(--ok)}
+.badge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;white-space:nowrap;border:1px solid currentColor}
+.b-done{color:var(--ok)}.b-pending,.b-todo{color:var(--acc)}.b-progress{color:#3a86c8}.b-problem,.b-blocked{color:var(--warn)}.b-director{color:#8a5cd0}.b-worker{color:var(--ok)}.b-invited{color:var(--mute)}
+.empty{padding:36px 20px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.sheet h2{margin:4px 0;font-size:clamp(24px,5vw,32px);line-height:1.1}
+.sheet h3{margin:0 0 10px;font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px 16px;margin-top:12px}.kv span{display:block;font-size:13px;color:var(--mute)}
+.here{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:12px;margin-top:14px}.here b{flex:1 1 200px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:500}
+tr.rb{cursor:pointer}tr.rb:hover td{background:var(--soft)}
+.entry{border-inline-start:4px solid var(--acc);padding:6px 12px;margin:10px 0}.entry .meta{font-size:13px;color:var(--mute)}.entry p{margin:4px 0;white-space:pre-wrap}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.ph{position:relative;border-radius:10px;overflow:hidden;background:var(--line);aspect-ratio:1}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;inset-inline:0;bottom:0;background:#000a;color:#fff;font-size:12px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph button{position:absolute;top:4px;inset-inline-end:4px;min-height:30px;padding:0 8px;background:#000a;color:#fff;border:0}
+.chk{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--ink);font-size:15px}.chk input{width:22px;min-height:22px}
+.sites-chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 12px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.auth{max-width:420px;margin:8vh auto;padding:0 16px}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{flex:1}.tabs .on{background:var(--slate);color:#fff;border-color:var(--slate)}
+.err{color:var(--warn);font-size:14px;margin-top:8px;min-height:1em}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}dialog form{padding:18px}dialog h3{margin:0 0 6px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;inset-inline:0;bottom:calc(16px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90vw;background:var(--slate);color:#fff;padding:10px 16px;border-radius:10px;z-index:20}
+@media(max-width:600px){.stat b{font-size:19px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="home"><i></i><span id="appName">Объекты 2026</span></h1>
+  <span class="who" id="who"></span>
+  <button id="bAdmin" hidden></button>
+  <button id="bLang">עברית</button>
+  <button id="bOut" hidden></button>
+</header>
+<main class="wrap" id="view"><div class="empty muted">…</div></main>
+<dialog id="dlg"><form id="dlgForm"></form></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const T={
+ru:{app:'Объекты 2026',people:'Люди',log:'Журнал',out:'Выйти',login:'Вход',register:'Регистрация',email:'Email',pass:'Пароль (от 6 символов)',yourName:'Ваше имя',enter:'Войти',signup:'Зарегистрироваться',checkMail:'Проверьте почту и подтвердите email, потом войдите.',
+pending:'Ждём подтверждения',pendingTxt:'Вы зарегистрированы. Директор должен открыть вам доступ — сообщите ему.',blocked:'Доступ закрыт',noSites:'Вам пока не открыт ни один объект. Сообщите директору.',
+search:'Поиск: название, адрес, номер',allD:'Все районы',allS:'Все статусы',sites:'Объектов',pts:'Точек готово',waiting:'Ждут работ',none:'Ничего не найдено',
+st_done:'Готово',st_pending:'Ожидает',st_progress:'В работе',ps_todo:'Не сделано',ps_done:'Сделано',ps_problem:'Проблема',
+back:'← К списку',district:'Район',address:'Адрес',planned:'План точек',survey:'Дата обхода',status:'Статус',notes:'Примечания',lastv:'Последний визит',
+imHere:'Я на объекте',leave:'Ушёл с объекта',onSite:'Вы на объекте с',notOn:'Отметьтесь, когда приедете',
+ptsT:'Точки',addPt:'+ Точка',pt:'Точка',pointNo:'Номер точки',cable:'№ кабеля',place:'Где проложено',note:'Заметка',edited:'Изменено',
+repT:'Отчёты о работе',newRep:'+ Отчёт',repDone:'Что сделано',repCables:'Номера кабелей',repProb:'Проблемы / что осталось',date:'Дата',
+photos:'Фотографии',addPh:'Добавить фото',noPh:'Фото пока нет',visT:'Кто был на объекте',v_open:'открыл',v_in:'пришёл',v_out:'ушёл',
+save:'Сохранить',cancel:'Отмена',del:'Удалить',editSite:'Изменить объект',addSite:'+ Объект',num:'Номер проекта',name:'Название',
+saved:'Сохранено',err:'Ошибка',uploading:'Загружаю фото…',noPts:'Точек нет',noRep:'Отчётов нет',noVis:'Визитов нет',
+r_director:'Директор',r_worker:'Рабочий',r_pending:'Ждёт',r_blocked:'Заблокирован',r_invited:'Приглашён',
+invite:'Пригласить рабочего',phone:'Телефон (для WhatsApp)',access:'Доступ',accAll:'Все объекты',accSome:'Только выбранные',accNone:'Нет',
+sendWa:'Отправить в WhatsApp',inviteSaved:'Приглашение сохранено. Отправьте ссылку в WhatsApp.',lastSeen:'Был',never:'ещё не заходил',
+approve:'Одобрить',block:'Заблокировать',unblock:'Разблокировать',role:'Роль',confirmDel:'Нажмите ещё раз, чтобы удалить',
+exp:'Скачать всё (Excel/CSV)',copyLink:'Ссылка на объект',copied:'Ссылка скопирована',setup:'Программа ещё не подключена к базе. Откройте файл config.js и вставьте url и key из Supabase.',
+waMsg:'Здравствуйте, {n}! Это программа для учёта работ на объектах: {l}\nНажмите «Регистрация», введите этот email: {e} и придумайте пароль.',
+dirOnly:'Исходные данные объекта меняет только директор.',someone:'—',
+manage:'Управление',impT:'Загрузить Excel',impTxt:'Выберите файл Excel со списком объектов (как прислал заказчик). Новые объекты добавятся, у существующих обновятся данные и количество точек. То, что внесли рабочие, не удаляется.',chooseFile:'Выбрать файл Excel',
+impNew:'Новые объекты',impUpd:'Изменятся',impSame:'Без изменений',impMissing:'Есть в программе, но нет в файле (не трогаю)',impApply:'Применить',impDone:'Готово: добавлено {a}, обновлено {u}',
+impErr:'Не нашёл в файле нужные столбцы. Нужны хотя бы «номер проекта» и «название объекта».',impLess:'точек уже больше, чем в плане — лишние не удаляю',impArch:'в архиве',
+expT:'Выгрузка выполненных',expTxt:'Отметьте объекты — получите готовый Excel-отчёт (и фото) для заказчика. Потом уберите их в архив, чтобы не мешали в списке.',
+expX:'Скачать Excel',expZ:'Excel + фото (ZIP)',toArch:'Убрать в архив',archT:'Архив',archTxt:'Объекты в архиве не видны рабочим. Их можно снова выгрузить или вернуть в работу.',restore:'Вернуть в работу',
+selDone:'Выбрать все готовые',selAll:'Выбрать все',selNone:'Снять',preparing:'Готовлю файл…',selected:'Выбрано',photoN:'Фото',sumT:'Итог',visitsT:'Визиты',doneAt:'Дата выполнения',
+admImpD:'Новые заказы и изменения количества работ',admExpD:'Отчёт для заказчика и уборка выполненных',admArchD:'Убранные объекты',admPplD:'Пригласить рабочих, доступ к объектам',admLogD:'Кто когда был на объектах',pick:'Сначала отметьте объекты'},
+he:{app:'אתרים 2026',people:'אנשים',log:'יומן',out:'יציאה',login:'כניסה',register:'הרשמה',email:'אימייל',pass:'סיסמה (6 תווים לפחות)',yourName:'השם שלך',enter:'כניסה',signup:'הרשמה',checkMail:'בדוק את האימייל ואשר אותו, ואז היכנס.',
+pending:'ממתין לאישור',pendingTxt:'נרשמת. המנהל צריך לפתוח לך גישה — עדכן אותו.',blocked:'הגישה חסומה',noSites:'עדיין לא נפתח לך אף אתר. עדכן את המנהל.',
+search:'חיפוש: שם, כתובת, מספר',allD:'כל המחוזות',allS:'כל הסטטוסים',sites:'אתרים',pts:'נקודות בוצעו',waiting:'ממתינים',none:'לא נמצא',
+st_done:'בוצע תשתית',st_pending:'ממתין לביצוע',st_progress:'בעבודה',ps_todo:'לא בוצע',ps_done:'בוצע',ps_problem:'בעיה',
+back:'→ לרשימה',district:'מחוז',address:'כתובת',planned:'כמות נקודות',survey:'תאריך סיור',status:'סטטוס',notes:'הערות',lastv:'ביקור אחרון',
+imHere:'אני באתר',leave:'יצאתי מהאתר',onSite:'אתה באתר מ־',notOn:'סמן כשאתה מגיע',
+ptsT:'נקודות',addPt:'+ נקודה',pt:'נקודה',pointNo:'מספר נקודה',cable:'מס׳ כבל',place:'מיקום',note:'הערה',edited:'עודכן',
+repT:'דוחות עבודה',newRep:'+ דוח',repDone:'מה בוצע',repCables:'מספרי כבלים',repProb:'בעיות / מה נשאר',date:'תאריך',
+photos:'תמונות',addPh:'הוסף תמונות',noPh:'אין תמונות עדיין',visT:'מי היה באתר',v_open:'פתח',v_in:'הגיע',v_out:'יצא',
+save:'שמור',cancel:'ביטול',del:'מחק',editSite:'ערוך אתר',addSite:'+ אתר',num:'מספר פרויקט',name:'שם',
+saved:'נשמר',err:'שגיאה',uploading:'מעלה תמונות…',noPts:'אין נקודות',noRep:'אין דוחות',noVis:'אין ביקורים',
+r_director:'מנהל',r_worker:'עובד',r_pending:'ממתין',r_blocked:'חסום',r_invited:'הוזמן',
+invite:'הזמן עובד',phone:'טלפון (לוואטסאפ)',access:'גישה',accAll:'כל האתרים',accSome:'אתרים נבחרים',accNone:'אין',
+sendWa:'שלח בוואטסאפ',inviteSaved:'ההזמנה נשמרה. שלח את הקישור בוואטסאפ.',lastSeen:'נכנס',never:'עוד לא נכנס',
+approve:'אשר',block:'חסום',unblock:'בטל חסימה',role:'תפקיד',confirmDel:'לחץ שוב כדי למחוק',
+exp:'הורד הכל (אקסל/CSV)',copyLink:'קישור לאתר',copied:'הקישור הועתק',setup:'התוכנה עדיין לא מחוברת. פתח את config.js והכנס url ו-key מ-Supabase.',
+waMsg:'שלום {n}! זו התוכנה לדיווח עבודות באתרים: {l}\nלחץ "הרשמה", הכנס את האימייל הזה: {e} ובחר סיסמה.',
+dirOnly:'רק המנהל משנה את נתוני האתר.',someone:'—',
+manage:'ניהול',impT:'טעינת אקסל',impTxt:'בחר קובץ אקסל עם רשימת האתרים (כמו שהלקוח שלח). אתרים חדשים יתווספו, בקיימים יתעדכנו הפרטים וכמות הנקודות. מה שהעובדים הזינו לא נמחק.',chooseFile:'בחר קובץ אקסל',
+impNew:'אתרים חדשים',impUpd:'יתעדכנו',impSame:'ללא שינוי',impMissing:'קיימים בתוכנה ולא בקובץ (לא נוגע)',impApply:'החל',impDone:'בוצע: נוספו {a}, עודכנו {u}',
+impErr:'לא נמצאו העמודות הדרושות. צריך לפחות «מספר פרויקט» ו«שם אתר».',impLess:'יש כבר יותר נקודות מהתוכנית — לא מוחק',impArch:'בארכיון',
+expT:'ייצוא אתרים שבוצעו',expTxt:'סמן אתרים — תקבל דוח אקסל מוכן (ותמונות) ללקוח. אחר כך העבר אותם לארכיון כדי שלא יפריעו ברשימה.',
+expX:'הורד אקסל',expZ:'אקסל + תמונות (ZIP)',toArch:'העבר לארכיון',archT:'ארכיון',archTxt:'אתרים בארכיון לא מוצגים לעובדים. אפשר לייצא שוב או להחזיר לעבודה.',restore:'החזר לעבודה',
+selDone:'בחר את כל שבוצעו',selAll:'בחר הכל',selNone:'נקה',preparing:'מכין קובץ…',selected:'נבחרו',photoN:'תמונות',sumT:'סיכום',visitsT:'ביקורים',doneAt:'תאריך ביצוע',
+admImpD:'הזמנות חדשות ושינוי כמויות',admExpD:'דוח ללקוח וניקוי אתרים שבוצעו',admArchD:'אתרים שהועברו לארכיון',admPplD:'הזמנת עובדים והרשאות',admLogD:'מי היה מתי באתרים',pick:'קודם סמן אתרים'}};
+let lang;try{lang=localStorage.getItem('lang')}catch(e){}
+if(!lang)lang=(navigator.language||'').startsWith('he')?'he':'ru';
+const t=k=>T[lang][k]??T.ru[k]??k;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const loc=()=>lang==='he'?'he-IL':'ru-RU';
+const fmt=v=>{if(!v)return'—';const d=new Date(v);return d.toLocaleDateString(loc(),{day:'2-digit',month:'2-digit',year:'2-digit'})+' '+d.toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'})};
+const fmtD=s=>{if(!s)return'—';const [y,m,d]=String(s).slice(0,10).split('-');return d?`${d}.${m}.${y}`:s};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const APP_LINK=location.origin+location.pathname;
+const S={sb:null,user:null,me:null,sites:[],counts:{},last:{},names:{},view:'list',siteId:null,pts:[],reps:[],phs:[],urls:{},vis:[],myVis:[],people:[],invites:[],acc:[],log:[],q:'',d:'',s:''};
+const isDir=()=>S.me?.role==='director';
+function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2800)}
+const nm=id=>id&&S.names[id]?S.names[id]:t('someone');
+const badge=(p,st)=>`<span class="badge b-${esc(st)}">${esc(t(p+st))}</span>`;
+async function q(p){const r=await p;if(r.error)throw r.error;return r.data}
+function fail(e){console.error(e);toast(t('err')+': '+(e?.message||e))}
+
+function chrome(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';document.title=t('app');
+  $('appName').textContent=t('app');$('bLang').textContent=lang==='he'?'RU':'עב';
+  const ok=S.me&&['director','worker'].includes(S.me.role);
+  $('bOut').hidden=!S.user;$('bOut').textContent=t('out');
+  $('bAdmin').hidden=!isDir();$('bAdmin').textContent=t('manage');
+  $('who').textContent=S.me?(S.me.name||S.me.email)+' · '+t('r_'+S.me.role):'';
+}
+
+// ---------- Auth ----------
+function renderAuth(mode='in',msg=''){
+  chrome();
+  $('view').innerHTML=`<div class="auth"><div class="sheet"><h2 style="margin-bottom:12px">${esc(t('app'))}</h2>
+  <div class="tabs"><button type="button" id="tIn" class="${mode==='in'?'on':''}">${esc(t('login'))}</button><button type="button" id="tUp" class="${mode==='up'?'on':''}">${esc(t('register'))}</button></div>
+  <form id="af">${mode==='up'?`<label for="an">${esc(t('yourName'))}</label><input id="an" autocomplete="name" required>`:''}
+  <label for="ae">${esc(t('email'))}</label><input id="ae" type="email" autocomplete="email" required>
+  <label for="ap">${esc(t('pass'))}</label><input id="ap" type="password" minlength="6" autocomplete="${mode==='up'?'new-password':'current-password'}" required>
+  <div class="acts"><button class="pri" style="width:100%">${esc(mode==='up'?t('signup'):t('enter'))}</button></div><div class="err" id="aerr">${esc(msg)}</div></form></div></div>`;
+  $('tIn').onclick=()=>renderAuth('in');$('tUp').onclick=()=>renderAuth('up');
+  $('af').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button.pri');b.disabled=true;$('aerr').textContent='';
+    const email=$('ae').value.trim().toLowerCase(),password=$('ap').value;
+    try{if(mode==='up'){const r=await S.sb.auth.signUp({email,password,options:{data:{name:$('an').value.trim()}}});if(r.error)throw r.error;if(!r.data.session){renderAuth('in',t('checkMail'));return}}
+      else{const r=await S.sb.auth.signInWithPassword({email,password});if(r.error)throw r.error}}
+    catch(err){$('aerr').textContent=err.message||String(err);b.disabled=false}};
+}
+
+async function loadMe(){
+  for(let i=0;i<4;i++){const {data}=await S.sb.from('profiles').select('*').eq('id',S.user.id).maybeSingle();if(data){S.me=data;return}await new Promise(r=>setTimeout(r,700))}
+  S.me=null;
+}
+
+// ---------- Data ----------
+async function loadList(){
+  const [sites,pts,vis,profs]=await Promise.all([q(S.sb.from('sites').select('*')),q(S.sb.from('points').select('site_id,status')),
+    q(S.sb.from('visits').select('site_id,user_id,at,kind').neq('kind','open').order('at',{ascending:false}).limit(500)),q(S.sb.from('profiles').select('id,name,email'))]);
+  S.sites=sites;S.counts={};for(const p of pts){const c=S.counts[p.site_id]||(S.counts[p.site_id]={d:0,n:0});c.n++;if(p.status==='done')c.d++}
+  S.last={};for(const v of vis)if(!S.last[v.site_id])S.last[v.site_id]=v;
+  S.myVis=vis.filter(v=>v.user_id===S.user.id);
+  for(const p of profs)S.names[p.id]=p.name||p.email;
+}
+async function loadSite(id){
+  const [pts,reps,phs,vis]=await Promise.all([q(S.sb.from('points').select('*').eq('site_id',id).order('ord').order('updated_at')),
+    q(S.sb.from('reports').select('*').eq('site_id',id).order('created_at',{ascending:false})),
+    q(S.sb.from('photos').select('*').eq('site_id',id).order('created_at',{ascending:false})),
+    q(S.sb.from('visits').select('*').eq('site_id',id).order('at',{ascending:false}).limit(60))]);
+  S.pts=pts;S.reps=reps;S.phs=phs;S.vis=vis;
+  const need=phs.map(p=>p.path).filter(p=>!S.urls[p]);
+  if(need.length){const {data}=await S.sb.storage.from('photos').createSignedUrls(need,3600*6);(data||[]).forEach(d=>{if(d.signedUrl)S.urls[d.path]=d.signedUrl})}
+}
+
+// ---------- Router ----------
+async function route(){
+  if(!S.me)return;
+  const h=location.hash.slice(1);
+  if(S.me.role==='pending'||S.me.role==='blocked'){chrome();$('view').innerHTML=`<div class="empty"><h2>${esc(t(S.me.role==='pending'?'pending':'blocked'))}</h2><p>${esc(S.me.role==='pending'?t('pendingTxt'):'')}</p></div>`;return}
+  chrome();
+  try{
+    if(h.startsWith('site-')){S.view='site';S.siteId=h.slice(5);if(!S.sites.length)await loadList();await loadSite(S.siteId);logOpen(S.siteId)}
+    else if(h==='people'&&isDir()){S.view='people';await loadPeople()}
+    else if(h==='admin'&&isDir()){S.view='admin'}
+    else if(h==='import'&&isDir()){S.view='import';S.imp=null;await loadList()}
+    else if((h==='export'||h==='archive')&&isDir()){S.view=h;await loadList();S.sel=new Set(h==='export'?S.sites.filter(s=>!s.archived&&s.status==='done').map(s=>s.id):[])}
+    else if(h==='log'&&isDir()){S.view='log';if(!S.sites.length)await loadList();S.log=await q(S.sb.from('visits').select('*').order('at',{ascending:false}).limit(400))}
+    else{S.view='list';await loadList()}
+  }catch(e){fail(e)}
+  render();window.scrollTo(0,0);
+}
+function render(){chrome();const v=$('view');({list:renderList,site:renderSite,people:renderPeople,log:renderLog,admin:renderAdmin,import:renderImport,export:renderPick,archive:renderPick})[S.view](v)}
+const openOnce={};
+function logOpen(id){if(openOnce[id]&&Date.now()-openOnce[id]<600000)return;openOnce[id]=Date.now();S.sb.from('visits').insert({site_id:id,kind:'open',user_id:S.user.id}).then(()=>{})}
+
+// ---------- List ----------
+function renderList(v){
+  const all=S.sites.filter(s=>!s.archived);
+  if(!all.length){v.innerHTML=`<div class="empty">${esc(isDir()?t('impTxt'):t('noSites'))}${isDir()?`<p><button class="pri" id="goImp">${esc(t('impT'))}</button> <button id="addSite">${esc(t('addSite'))}</button></p>`:''}</div>`;if($('addSite')){$('addSite').onclick=()=>editSite(null);$('goImp').onclick=()=>{location.hash='import'}}return}
+  const qq=S.q.trim().toLowerCase();const ds=[...new Set(all.map(s=>s.district).filter(Boolean))].sort();
+  const list=all.filter(s=>(!S.d||s.district===S.d)&&(!S.s||s.status===S.s)&&(!qq||[s.num,s.name,s.address,s.district].join(' ').toLowerCase().includes(qq))).sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
+  let pd=0,pt=0;for(const s of all){const c=S.counts[s.id];if(c){pd+=c.d;pt+=c.n}}
+  v.innerHTML=`<div class="stats"><div class="stat"><b>${all.length}</b><span class="sm muted">${esc(t('sites'))}</span></div><div class="stat"><b>${pd}/${pt}</b><span class="sm muted">${esc(t('pts'))}</span></div><div class="stat"><b>${all.filter(s=>s.status!=='done').length}</b><span class="sm muted">${esc(t('waiting'))}</span></div></div>
+  <div class="bar"><input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(S.q)}"><select id="fd"><option value="">${esc(t('allD'))}</option>${ds.map(d=>`<option ${d===S.d?'selected':''}>${esc(d)}</option>`).join('')}</select><select id="fs"><option value="">${esc(t('allS'))}</option>${['pending','progress','done'].map(x=>`<option value="${x}" ${x===S.s?'selected':''}>${esc(t('st_'+x))}</option>`).join('')}</select>${isDir()?`<button id="addSite">${esc(t('addSite'))}</button>`:''}</div>
+  <div class="list">${list.map(s=>{const c=S.counts[s.id]||{d:0,n:0},p=c.n?Math.round(100*c.d/c.n):0,l=S.last[s.id];return `<button class="site" data-id="${esc(s.id)}"><div class="h"><span class="num">${esc(s.num)}</span><span class="nm">${esc(s.name)}</span>${badge('st_',s.status)}</div><div class="sm muted">${esc(s.district)} · ${esc(s.address)}</div><div class="sm muted">${esc(t('ptsT'))}: ${c.d}/${c.n} (${esc(t('planned'))}: ${esc(s.planned)})${l?` · ${esc(t('lastv'))}: ${esc(fmt(l.at))} — ${esc(nm(l.user_id))}`:''}</div><div class="prog"><i style="width:${p}%"></i></div></button>`}).join('')||`<div class="empty muted">${esc(t('none'))}</div>`}</div>`;
+  const qi=$('q');qi.oninput=()=>{S.q=qi.value;const p=qi.selectionStart;renderList(v);const n=$('q');n.focus();n.setSelectionRange(p,p)};
+  $('fd').onchange=e=>{S.d=e.target.value;render()};$('fs').onchange=e=>{S.s=e.target.value;render()};
+  if($('addSite'))$('addSite').onclick=()=>editSite(null);
+  v.querySelectorAll('.site').forEach(b=>b.onclick=()=>{location.hash='site-'+b.dataset.id});
+}
+
+// ---------- Site ----------
+function myIn(id){const m=S.vis.filter(x=>x.user_id===S.user.id&&x.kind!=='open');return m[0]?.kind==='in'?m[0]:null}
+function gallery(list){return list.length?`<div class="gal">${list.map(p=>{const u=S.urls[p.path];const pt=S.pts.find(x=>x.id===p.point_id);return `<div class="ph">${u?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" loading="lazy" alt=""></a>`:''}<span>${esc(pt?(pt.point_no||t('pt')+' '+pt.ord):fmtD(p.created_at))} · ${esc(nm(p.user_id))}</span>${isDir()?`<button type="button" data-delph="${esc(p.id)}">✕</button>`:''}</div>`}).join('')}</div>`:`<p class="muted">${esc(t('noPh'))}</p>`}
+function renderSite(v){
+  const s=S.sites.find(x=>x.id===S.siteId);if(!s){v.innerHTML=`<button class="ghost" id="back">${esc(t('back'))}</button><div class="empty">${esc(t('none'))}</div>`;$('back').onclick=()=>location.hash='list';return}
+  const inV=myIn(s.id),done=S.pts.filter(p=>p.status==='done').length;
+  v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button>
+  <section class="sheet"><div class="h"><span class="num">${esc(s.num)}</span>${badge('st_',s.status)}</div><h2>${esc(s.name)}</h2><div class="muted">${esc(s.address)}</div>
+  <div class="kv"><div><span>${esc(t('district'))}</span>${esc(s.district)}</div><div><span>${esc(t('planned'))}</span>${esc(s.planned)}</div><div><span>${esc(t('ptsT'))}</span>${done}/${S.pts.length}</div><div><span>${esc(t('survey'))}</span>${esc(fmtD(s.survey))}</div></div>
+  ${s.notes?`<p><span class="sm muted">${esc(t('notes'))}:</span> ${esc(s.notes)}</p>`:''}
+  <div class="here"><b>${inV?esc(t('onSite'))+' '+esc(fmt(inV.at)):esc(t('notOn'))}</b>${inV?`<button id="vOut">${esc(t('leave'))}</button>`:`<button class="pri" id="vIn">${esc(t('imHere'))}</button>`}</div>
+  <div class="row" style="margin-top:10px"><button id="cp">${esc(t('copyLink'))}</button>${isDir()?`<button id="edS">${esc(t('editSite'))}</button><button id="arS">${esc(s.archived?t('restore'):t('toArch'))}</button>`:`<span class="sm muted">${esc(t('dirOnly'))}</span>`}</div></section>
+  <section class="sheet"><h3>${esc(t('ptsT'))} <span class="sm muted">${done}/${S.pts.length}</span><button class="pri" id="addPt">${esc(t('addPt'))}</button></h3>
+  ${S.pts.length?`<table class="stack"><thead><tr><th>${esc(t('pointNo'))}</th><th>${esc(t('cable'))}</th><th>${esc(t('place'))}</th><th>${esc(t('status'))}</th><th>${esc(t('edited'))}</th></tr></thead><tbody>${S.pts.map((p,i)=>{const n=S.phs.filter(f=>f.point_id===p.id).length;return `<tr class="rb" data-p="${esc(p.id)}" tabindex="0"><td><b>${esc(p.point_no||'—')}</b> <span class="sm muted">#${i+1}${n?' · 📷'+n:''}</span>${p.note?`<div class="sm muted">${esc(p.note)}</div>`:''}</td><td>${esc(p.cable_no||'—')}</td><td>${esc(p.place||'')}</td><td>${badge('ps_',p.status)}</td><td class="sm muted">${p.updated_at?esc(fmt(p.updated_at))+' · '+esc(nm(p.updated_by)):''}</td></tr>`}).join('')}</tbody></table>`:`<p class="muted">${esc(t('noPts'))}</p>`}</section>
+  <section class="sheet"><h3>${esc(t('photos'))} <span class="sm muted">${S.phs.length}</span><label class="btn pri" style="margin:0;color:#fff">${esc(t('addPh'))}<input type="file" id="phIn" accept="image/*" multiple hidden></label></h3>${gallery(S.phs)}</section>
+  <section class="sheet"><h3>${esc(t('repT'))}<button class="pri" id="addRep">${esc(t('newRep'))}</button></h3>
+  ${S.reps.length?S.reps.map(r=>`<div class="entry"><div class="meta">${esc(fmtD(r.work_date))} · ${esc(nm(r.user_id))} · ${esc(fmt(r.created_at))}${isDir()?` · <a href="#" data-delrep="${esc(r.id)}" class="danger">${esc(t('del'))}</a>`:''}</div>${r.done_text?`<p>${esc(r.done_text)}</p>`:''}${r.cables?`<p><span class="muted">${esc(t('repCables'))}:</span> ${esc(r.cables)}</p>`:''}${r.problems?`<p style="color:var(--warn)">${esc(r.problems)}</p>`:''}${gallery(S.phs.filter(p=>p.report_id===r.id)).replace(`<p class="muted">${esc(t('noPh'))}</p>`,'')}</div>`).join(''):`<p class="muted">${esc(t('noRep'))}</p>`}</section>
+  <section class="sheet"><h3>${esc(t('visT'))}</h3>${S.vis.length?`<table><tbody>${S.vis.map(x=>`<tr><td>${esc(nm(x.user_id))}</td><td>${esc(t('v_'+x.kind))}</td><td class="sm muted" style="white-space:nowrap">${esc(fmt(x.at))}</td></tr>`).join('')}</tbody></table>`:`<p class="muted">${esc(t('noVis'))}</p>`}</section>`;
+  $('back').onclick=()=>{location.hash='list'};
+  if($('vIn'))$('vIn').onclick=()=>visit(s.id,'in');if($('vOut'))$('vOut').onclick=()=>visit(s.id,'out');
+  $('cp').onclick=async()=>{const l=APP_LINK+'#site-'+s.id;try{await navigator.clipboard.writeText(l);toast(t('copied'))}catch(e){toast(l)}};
+  if($('edS'))$('edS').onclick=()=>editSite(s);
+  if($('arS'))$('arS').onclick=async()=>{try{await setArchived([s.id],!s.archived);await loadList();if(s.archived)await refreshSite();else location.hash='list'}catch(e){fail(e)}};
+  $('addPt').onclick=()=>editPoint(null);$('addRep').onclick=()=>newReport(s);
+  $('phIn').onchange=async e=>{const f=[...e.target.files];if(f.length){await upload(f,{});await refreshSite()}};
+  v.querySelectorAll('tr.rb').forEach(r=>{const go=()=>editPoint(S.pts.find(p=>p.id===r.dataset.p));r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
+  v.querySelectorAll('[data-delph]').forEach(b=>b.onclick=e=>{e.preventDefault();confirm2(b,async()=>{const p=S.phs.find(x=>x.id===b.dataset.delph);await S.sb.storage.from('photos').remove([p.path]);await q(S.sb.from('photos').delete().eq('id',p.id));await refreshSite()})});
+  v.querySelectorAll('[data-delrep]').forEach(b=>b.onclick=e=>{e.preventDefault();confirm2(b,async()=>{await q(S.sb.from('reports').delete().eq('id',b.dataset.delrep));await refreshSite()})});
+}
+function confirm2(el,fn){if(el.dataset.arm){fn().catch(fail);return}el.dataset.arm=1;toast(t('confirmDel'));setTimeout(()=>delete el.dataset.arm,4000)}
+async function refreshSite(){try{await loadSite(S.siteId)}catch(e){fail(e)}render()}
+async function visit(site,kind){try{await q(S.sb.from('visits').insert({site_id:site,kind,user_id:S.user.id}));toast(t('saved'));await refreshSite()}catch(e){fail(e)}}
+
+async function shrink(file){
+  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.82));if(b)return {blob:b,ext:'jpg',type:'image/jpeg'}}catch(e){}
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');return {blob:file,ext,type:file.type||'image/jpeg'};
+}
+async function upload(files,link){
+  toast(t('uploading'));let ok=0;
+  for(const f of files){try{const {blob,ext,type}=await shrink(f);const path=`${S.siteId}/${crypto.randomUUID()}.${ext}`;
+    const up=await S.sb.storage.from('photos').upload(path,blob,{contentType:type});if(up.error)throw up.error;
+    await q(S.sb.from('photos').insert({site_id:S.siteId,path,point_id:link.point_id||null,report_id:link.report_id||null,user_id:S.user.id}));ok++}catch(e){fail(e)}}
+  if(ok)toast(t('saved')+' 📷'+ok);
+}
+
+// ---------- Dialogs ----------
+function dialog(html,onSave,onDel){
+  const d=$('dlg'),f=$('dlgForm');
+  f.innerHTML=html+`<div class="acts">${onDel?`<button type="button" id="dDel" class="danger" style="margin-inline-end:auto">${esc(t('del'))}</button>`:''}<button type="button" id="dCancel">${esc(t('cancel'))}</button><button class="pri" id="dSave">${esc(t('save'))}</button></div>`;
+  $('dCancel').onclick=()=>d.close();
+  if(onDel)$('dDel').onclick=e=>confirm2(e.currentTarget,async()=>{await onDel();d.close();toast(t('saved'))});
+  f.onsubmit=async e=>{e.preventDefault();const b=$('dSave');b.disabled=true;try{await onSave(new FormData(f));d.close();toast(t('saved'))}catch(err){fail(err)}b.disabled=false};
+  d.showModal();
+}
+const fld=(n,l,val,type='text',extra='')=>`<label for="f_${n}">${esc(l)}</label><input id="f_${n}" name="${n}" type="${type}" value="${esc(val??'')}" ${extra}>`;
+const sel=(n,l,val,opts)=>`<label for="f_${n}">${esc(l)}</label><select id="f_${n}" name="${n}">${opts.map(([k,x])=>`<option value="${esc(k)}" ${k===val?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+const area=(n,l,val)=>`<label for="f_${n}">${esc(l)}</label><textarea id="f_${n}" name="${n}">${esc(val??'')}</textarea>`;
+const phField=()=>`<label for="f_ph">${esc(t('addPh'))}</label><input id="f_ph" name="ph" type="file" accept="image/*" multiple>`;
+
+function editSite(s){
+  const isNew=!s;
+  const h=`<h3>${esc(isNew?t('addSite'):s.name)}</h3>`+fld('num',t('num'),s?.num,'text','required')+fld('name',t('name'),s?.name,'text','required')+fld('district',t('district'),s?.district)+fld('address',t('address'),s?.address)+fld('planned',t('planned'),s?.planned??0,'number','min="0"')+fld('survey',t('survey'),s?.survey,'date')+sel('status',t('status'),s?.status||'pending',['pending','progress','done'].map(k=>[k,t('st_'+k)]))+area('notes',t('notes'),s?.notes);
+  dialog(h,async fd=>{const o=Object.fromEntries(fd);o.planned=Number(o.planned)||0;o.survey=o.survey||null;
+    if(isNew){o.id=o.num.trim().replace(/[^\w\-]/g,'_');await q(S.sb.from('sites').insert(o));
+      const rows=Array.from({length:o.planned},(_,i)=>({site_id:o.id,ord:i+1}));if(rows.length)await q(S.sb.from('points').insert(rows));await loadList();render()}
+    else{await q(S.sb.from('sites').update(o).eq('id',s.id));await loadList();await refreshSite()}},
+    isNew?null:async()=>{await q(S.sb.from('sites').delete().eq('id',s.id));location.hash='list'});
+}
+function editPoint(p){
+  const isNew=!p;const own=p?S.phs.filter(f=>f.point_id===p.id):[];
+  const h=`<h3>${esc(isNew?t('addPt'):(p.point_no||t('pt')+' #'+(S.pts.indexOf(p)+1)))}</h3>`+fld('point_no',t('pointNo'),p?.point_no,'text','inputmode="text" autofocus')+fld('cable_no',t('cable'),p?.cable_no)+fld('place',t('place'),p?.place)+sel('status',t('status'),p?.status||'todo',['todo','done','problem'].map(k=>[k,t('ps_'+k)]))+area('note',t('note'),p?.note)+(own.length?`<label>${esc(t('photos'))}</label>`+gallery(own).replace(/<button[^>]*data-delph[^>]*>✕<\/button>/g,''):'')+phField();
+  dialog(h,async fd=>{const files=fd.getAll('ph').filter(f=>f&&f.size);fd.delete('ph');const o=Object.fromEntries(fd);o.updated_by=S.user.id;o.updated_at=new Date().toISOString();let id=p?.id;
+    if(isNew){o.site_id=S.siteId;o.ord=(S.pts.reduce((m,x)=>Math.max(m,x.ord||0),0))+1;const r=await q(S.sb.from('points').insert(o).select('id').single());id=r.id}
+    else await q(S.sb.from('points').update(o).eq('id',p.id));
+    if(files.length)await upload(files,{point_id:id});await refreshSite()},
+    isDir()&&!isNew?async()=>{await q(S.sb.from('points').delete().eq('id',p.id));await refreshSite()}:null);
+}
+function newReport(s){
+  const h=`<h3>${esc(t('newRep'))} — ${esc(s.name)}</h3>`+fld('work_date',t('date'),today(),'date')+area('done_text',t('repDone'),'')+fld('cables',t('repCables'),'')+area('problems',t('repProb'),'')+phField();
+  dialog(h,async fd=>{const files=fd.getAll('ph').filter(f=>f&&f.size);fd.delete('ph');const o=Object.fromEntries(fd);o.site_id=s.id;o.user_id=S.user.id;
+    const r=await q(S.sb.from('reports').insert(o).select('id').single());if(files.length)await upload(files,{report_id:r.id});await refreshSite()});
+}
+
+// ---------- People (director) ----------
+async function loadPeople(){
+  const [pr,inv,acc]=await Promise.all([q(S.sb.from('profiles').select('*').order('created_at')),q(S.sb.from('invites').select('*').order('invited_at',{ascending:false})),q(S.sb.from('site_access').select('*'))]);
+  S.people=pr;S.invites=inv;S.acc=acc;if(!S.sites.length)await loadList();for(const p of pr)S.names[p.id]=p.name||p.email;
+}
+const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='972'+d.slice(1);return d};
+const waLink=(name,email,phone)=>`https://wa.me/${waNum(phone)}?text=${encodeURIComponent(t('waMsg').replace('{n}',name||'').replace('{l}',APP_LINK).replace('{e}',email))}`;
+function accText(all,ids){return all?t('accAll'):ids.length?t('accSome')+' ('+ids.length+')':t('accNone')}
+function renderPeople(v){
+  const joined=S.people.filter(p=>p.id!==S.user.id);const waiting=S.invites.filter(i=>!i.user_id);
+  const row=(p)=>{const ids=S.acc.filter(a=>a.user_id===p.id).map(a=>a.site_id);const inv=S.invites.find(i=>i.email===p.email);return `<tr class="rb" data-u="${esc(p.id)}" tabindex="0"><td><b>${esc(p.name||'—')}</b><div class="sm muted">${esc(p.email)}${p.phone?' · '+esc(p.phone):''}</div></td><td>${badge('r_',p.role)}</td><td>${esc(p.role==='worker'?accText(p.all_sites,ids):'')}</td><td class="sm muted">${p.last_seen?esc(fmt(p.last_seen)):esc(t('never'))}</td></tr>`};
+  v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button>
+  <section class="sheet"><h3>${esc(t('people'))}<button class="pri" id="inv">${esc(t('invite'))}</button></h3>
+  ${joined.length?`<table class="stack"><thead><tr><th>${esc(t('name'))}</th><th>${esc(t('role'))}</th><th>${esc(t('access'))}</th><th>${esc(t('lastSeen'))}</th></tr></thead><tbody>${joined.map(row).join('')}</tbody></table>`:''}
+  ${waiting.length?`<h3 style="margin-top:18px">${esc(t('r_invited'))}</h3><table class="stack"><thead><tr><th>${esc(t('name'))}</th><th>${esc(t('access'))}</th><th></th></tr></thead><tbody>${waiting.map(i=>`<tr><td><b>${esc(i.name||'—')}</b><div class="sm muted">${esc(i.email)}${i.phone?' · '+esc(i.phone):''}</div></td><td>${esc(accText(i.all_sites,i.site_ids||[]))}</td><td><div class="row"><a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(i.name,i.email,i.phone))}">${esc(t('sendWa'))}</a><button data-ei="${esc(i.email)}">✎</button></div></td></tr>`).join('')}</tbody></table>`:''}
+  ${!joined.length&&!waiting.length?`<p class="muted">${esc(t('none'))}</p>`:''}</section>
+`;
+  $('back').onclick=()=>{location.hash='admin'};$('inv').onclick=()=>editInvite(null);
+  v.querySelectorAll('tr.rb').forEach(r=>{const go=()=>editPerson(S.people.find(p=>p.id===r.dataset.u));r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
+  v.querySelectorAll('[data-ei]').forEach(b=>b.onclick=()=>editInvite(S.invites.find(i=>i.email===b.dataset.ei)));
+}
+function accFields(all,ids){
+  const sorted=[...S.sites].sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
+  return sel('mode',t('access'),all?'all':ids.length?'some':'none',[['all',t('accAll')],['some',t('accSome')],['none',t('accNone')]])+`<div class="sites-chk" style="margin-top:8px">${sorted.map(s=>`<label class="chk"><input type="checkbox" name="s" value="${esc(s.id)}" ${ids.includes(s.id)?'checked':''}>${esc(s.num)} ${esc(s.name)}</label>`).join('')}</div>`;
+}
+function editInvite(i){
+  const h=`<h3>${esc(t('invite'))}</h3>`+fld('name',t('name'),i?.name,'text','required')+fld('phone',t('phone'),i?.phone,'tel')+fld('email',t('email'),i?.email,'email','required '+(i?'readonly':''))+accFields(i?.all_sites,i?.site_ids||[]);
+  dialog(h,async fd=>{const m=fd.get('mode');const o={email:String(fd.get('email')).trim().toLowerCase(),name:fd.get('name'),phone:fd.get('phone'),all_sites:m==='all',site_ids:m==='some'?fd.getAll('s'):[]};
+    await q(S.sb.from('invites').upsert(o));
+    const ex=S.people.find(p=>p.email===o.email);
+    if(ex){await applyAccess(ex.id,o.all_sites,o.site_ids,{name:o.name,phone:o.phone,role:ex.role==='pending'?'worker':ex.role})}
+    await loadPeople();render();
+    const d=$('dlg');setTimeout(()=>{$('dlgForm').innerHTML=`<h3>${esc(o.name)}</h3><p>${esc(t('inviteSaved'))}</p><div class="acts"><button type="button" id="dc">${esc(t('cancel'))}</button><a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(o.name,o.email,o.phone))}">${esc(t('sendWa'))}</a></div>`;$('dc').onclick=()=>d.close();d.showModal()},50)},
+    i?async()=>{await q(S.sb.from('invites').delete().eq('email',i.email));await loadPeople();render()}:null);
+}
+async function applyAccess(uid,all,ids,extra){
+  await q(S.sb.from('profiles').update({all_sites:all,...extra}).eq('id',uid));
+  await q(S.sb.from('site_access').delete().eq('user_id',uid));
+  if(ids.length)await q(S.sb.from('site_access').insert(ids.map(s=>({user_id:uid,site_id:s}))));
+}
+function editPerson(p){
+  const ids=S.acc.filter(a=>a.user_id===p.id).map(a=>a.site_id);
+  const h=`<h3>${esc(p.name||p.email)}</h3><p class="sm muted">${esc(p.email)}</p>`+fld('name',t('name'),p.name)+fld('phone',t('phone'),p.phone,'tel')+sel('role',t('role'),p.role==='pending'?'worker':p.role,[['worker',t('r_worker')],['blocked',t('r_blocked')],['director',t('r_director')]])+accFields(p.all_sites,ids);
+  dialog(h,async fd=>{const m=fd.get('mode');await applyAccess(p.id,m==='all',m==='some'?fd.getAll('s'):[],{name:fd.get('name'),phone:fd.get('phone'),role:fd.get('role')});await loadPeople();render()});
+}
+
+// ---------- Log (director) ----------
+function renderLog(v){
+  v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button><section class="sheet"><h3>${esc(t('log'))}</h3>
+  ${S.log.length?`<table class="stack"><thead><tr><th>${esc(t('name'))}</th><th>${esc(t('sites'))}</th><th>${esc(t('status'))}</th><th>${esc(t('date'))}</th></tr></thead><tbody>${S.log.map(x=>{const s=S.sites.find(y=>y.id===x.site_id);return `<tr><td>${esc(nm(x.user_id))}</td><td><a href="#site-${esc(x.site_id)}">${esc(s?s.num+' '+s.name:x.site_id)}</a></td><td>${esc(t('v_'+x.kind))}</td><td class="sm muted" style="white-space:nowrap">${esc(fmt(x.at))}</td></tr>`}).join('')}</tbody></table>`:`<p class="muted">${esc(t('noVis'))}</p>`}</section>`;
+  $('back').onclick=()=>{location.hash='admin'};
+}
+// ---------- Admin menu ----------
+function renderAdmin(v){
+  const tiles=[['import','impT','admImpD'],['export','expT','admExpD'],['archive','archT','admArchD'],['people','people','admPplD'],['log','log','admLogD']];
+  v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button><div class="list">${tiles.map(([h,a,b])=>`<button class="site" data-h="${h}"><div class="nm">${esc(t(a))}</div><div class="sm muted">${esc(t(b))}</div></button>`).join('')}</div>`;
+  $('back').onclick=()=>{location.hash='list'};
+  v.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.h});
+}
+
+// ---------- Libraries (loaded only when needed) ----------
+const LIBS={XLSX:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',JSZip:'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'};
+function need(n){if(window[n])return Promise.resolve();return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=LIBS[n];sc.onload=res;sc.onerror=()=>rej(new Error('Не загрузилась библиотека '+n));document.head.appendChild(sc)})}
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+const siteId=num=>String(num).trim().replace(/[^\w\-]/g,'_');
+const ymdUTC=d=>d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');
+
+// ---------- Excel import ----------
+const FIELDS=[['num',['מספר פרויקט','מס פרויקט','מס׳ פרויקט','מספר','номер','project','num']],['planned',['כמות נקודות','נקודות','кол-во','количество','точ','points','qty']],['survey',['תאריך','дата','date']],['status',['סטטוס','статус','status']],['notes',['הערות','примеч','замет','note','comment']],['address',['כתובת','адрес','address']],['district',['מחוז','район','округ','district','region']],['name',['שם אתר','שם','назв','объект','site','name']]];
+function mapHeader(row){const cols={},used=new Set();for(const [f,keys] of FIELDS){for(let i=0;i<row.length;i++){if(used.has(i))continue;const h=String(row[i]??'').trim().toLowerCase();if(h&&keys.some(k=>h.includes(k))){cols[f]=i;used.add(i);break}}}return cols}
+function stFrom(v){const x=String(v??'').toLowerCase();if(!x)return 'pending';if(/לא|не |not/.test(x))return 'pending';if(/בוצע|готов|выполн|done|complete/.test(x))return 'done';if(/עבוד|работ|progress/.test(x))return 'progress';return 'pending'}
+function dateFrom(v){if(v==null||v==='')return null;if(typeof v==='number')return ymdUTC(new Date(Math.round((v-25569)*86400000)));if(v instanceof Date)return ymdUTC(new Date(v.getTime()+43200000));
+  const s=String(v).trim();let m=s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}
+  m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[1]}-${m[2]}-${m[3]}`:null}
+async function parseXlsx(file){
+  await need('XLSX');const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+  for(const sn of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:null,raw:true});
+    for(let r=0;r<Math.min(rows.length,15);r++){const c=mapHeader(rows[r]||[]);if(c.num==null||c.name==null)continue;
+      const out=[];for(const x of rows.slice(r+1)){if(!x)continue;const num=String(x[c.num]??'').trim(),name=String(x[c.name]??'').trim();if(!num||!name)continue;
+        const o={id:siteId(num),num,name};if(c.district!=null)o.district=String(x[c.district]??'').trim();if(c.address!=null)o.address=String(x[c.address]??'').trim();
+        if(c.planned!=null)o.planned=parseInt(x[c.planned],10)||0;if(c.survey!=null)o.survey=dateFrom(x[c.survey]);if(c.status!=null)o.status=stFrom(x[c.status]);if(c.notes!=null)o.notes=String(x[c.notes]??'').trim();out.push(o)}
+      return out}}
+  return null;
+}
+async function buildDiff(rows){
+  const pts=await q(S.sb.from('points').select('site_id'));const cnt={};for(const p of pts)cnt[p.site_id]=(cnt[p.site_id]||0)+1;
+  const ex=Object.fromEntries(S.sites.map(s=>[s.id,s]));const seen=new Set();const add=[],upd=[],same=[];
+  for(const r of rows){if(seen.has(r.id))continue;seen.add(r.id);const e=ex[r.id];
+    if(!e){add.push(r);continue}
+    const ch={};for(const k of ['num','name','district','address','planned','survey','status','notes']){if(!(k in r))continue;const a=e[k]??'',b=r[k]??'';if(String(a).slice(0,10)!==String(b).slice(0,10))ch[k]=[a,b]}
+    const have=cnt[r.id]||0;const extra=('planned' in r)&&r.planned>have?r.planned-have:0;
+    if(Object.keys(ch).length||extra)upd.push({r,e,ch,have,extra});else same.push(r)}
+  const missing=S.sites.filter(s=>!seen.has(s.id)&&!s.archived);
+  return {add,upd,same,missing};
+}
+const fieldName={num:'num',name:'name',district:'district',address:'address',planned:'planned',survey:'survey',status:'status',notes:'notes'};
+const showVal=(k,v)=>k==='status'?t('st_'+v):k==='survey'?fmtD(v):(v===''||v==null?'—':v);
+function renderImport(v){
+  const d=S.imp;
+  v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button>
+  <section class="sheet"><h3>${esc(t('impT'))}</h3><p class="muted">${esc(t('impTxt'))}</p><label class="btn pri" style="color:#fff;display:inline-flex">${esc(t('chooseFile'))}<input type="file" id="xf" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden></label> <span class="sm muted" id="xfn">${esc(d?.file||'')}</span></section>
+  ${d?`<section class="sheet"><h3>${esc(t('impNew'))} <span class="badge b-done">${d.add.length}</span></h3>${d.add.length?`<table class="stack"><thead><tr><th>${esc(t('num'))}</th><th>${esc(t('name'))}</th><th>${esc(t('address'))}</th><th>${esc(t('planned'))}</th></tr></thead><tbody>${d.add.map(r=>`<tr><td><b>${esc(r.num)}</b></td><td>${esc(r.name)}</td><td>${esc(r.address||'')}</td><td>${esc(r.planned??0)}</td></tr>`).join('')}</tbody></table>`:''}</section>
+  <section class="sheet"><h3>${esc(t('impUpd'))} <span class="badge b-progress">${d.upd.length}</span></h3>${d.upd.map(u=>`<div class="entry"><b>${esc(u.r.num)} ${esc(u.r.name)}</b>${u.e.archived?` <span class="badge b-invited">${esc(t('impArch'))}</span>`:''}${Object.entries(u.ch).map(([k,[a,b]])=>`<div class="sm">${esc(t(fieldName[k]))}: <s class="muted">${esc(showVal(k,a))}</s> → <b>${esc(showVal(k,b))}</b></div>`).join('')}${u.extra?`<div class="sm" style="color:var(--ok)">+${u.extra} ${esc(t('ptsT'))}</div>`:''}${('planned' in u.r)&&u.r.planned<u.have?`<div class="sm" style="color:var(--warn)">${esc(t('impLess'))} (${u.have})</div>`:''}</div>`).join('')}</section>
+  <section class="sheet"><div class="sm muted">${esc(t('impSame'))}: ${d.same.length}${d.missing.length?` · ${esc(t('impMissing'))}: ${d.missing.map(s=>esc(s.num)).join(', ')}`:''}</div>
+  <div class="acts"><button class="pri" id="apply" ${d.add.length||d.upd.length?'':'disabled'}>${esc(t('impApply'))}</button></div></section>`:''}`;
+  $('back').onclick=()=>{location.hash='admin'};
+  $('xf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const rows=await parseXlsx(f);if(!rows||!rows.length){toast(t('impErr'));return}S.imp={...await buildDiff(rows),file:f.name};render()}catch(err){fail(err)}};
+  if($('apply'))$('apply').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await applyImport(S.imp);toast(t('impDone').replace('{a}',S.imp.add.length).replace('{u}',S.imp.upd.length));location.hash='list'}catch(err){fail(err);b.disabled=false}};
+}
+async function applyImport(d){
+  if(d.add.length){
+    const rows=d.add.map(r=>({id:r.id,num:r.num,name:r.name,district:r.district||'',address:r.address||'',planned:r.planned||0,survey:r.survey||null,status:r.status||'pending',notes:r.notes||''}));
+    await q(S.sb.from('sites').insert(rows));
+    const pts=[];for(const r of rows)for(let i=1;i<=r.planned;i++)pts.push({site_id:r.id,ord:i,status:r.status==='done'?'done':'todo'});
+    for(let i=0;i<pts.length;i+=500)await q(S.sb.from('points').insert(pts.slice(i,i+500)));
+  }
+  for(const u of d.upd){
+    const o={};for(const k of Object.keys(u.ch))o[k]=u.r[k]??(k==='survey'?null:'');
+    if(Object.keys(o).length)await q(S.sb.from('sites').update(o).eq('id',u.r.id));
+    if(u.extra){const st=(u.r.status||u.e.status)==='done'?'done':'todo';await q(S.sb.from('points').insert(Array.from({length:u.extra},(_,i)=>({site_id:u.r.id,ord:u.have+i+1,status:st}))))}
+  }
+}
+
+// ---------- Export finished / archive ----------
+function renderPick(v){
+  const arch=S.view==='archive';const list=S.sites.filter(s=>!!s.archived===arch).sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
+  v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button>
+  <section class="sheet"><h3>${esc(t(arch?'archT':'expT'))}</h3><p class="muted">${esc(t(arch?'archTxt':'expTxt'))}</p>
+  <div class="row">${arch?'':`<button id="sDone">${esc(t('selDone'))}</button>`}<button id="sAll">${esc(t('selAll'))}</button><button id="sNone">${esc(t('selNone'))}</button><span class="sm muted">${esc(t('selected'))}: <b id="nSel">${S.sel.size}</b></span></div></section>
+  <section class="sheet">${list.length?list.map(s=>{const c=S.counts[s.id]||{d:0,n:0};return `<label class="chk" style="padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" data-s="${esc(s.id)}" ${S.sel.has(s.id)?'checked':''}><span style="flex:1"><b class="num">${esc(s.num)}</b> ${esc(s.name)} <span class="sm muted">· ${c.d}/${c.n}${s.archived_at?' · '+esc(fmtD(s.archived_at)):''}</span></span>${badge('st_',s.status)}</label>`}).join(''):`<p class="muted">${esc(t('none'))}</p>`}</section>
+  <section class="sheet row" style="position:sticky;bottom:8px"><button class="pri" id="eX">${esc(t('expX'))}</button><button id="eZ">${esc(t('expZ'))}</button><button id="eA" style="margin-inline-start:auto">${esc(t(arch?'restore':'toArch'))}</button></section>`;
+  $('back').onclick=()=>{location.hash='admin'};
+  const upd=()=>{$('nSel').textContent=S.sel.size;v.querySelectorAll('[data-s]').forEach(c=>c.checked=S.sel.has(c.dataset.s))};
+  v.querySelectorAll('[data-s]').forEach(c=>c.onchange=()=>{c.checked?S.sel.add(c.dataset.s):S.sel.delete(c.dataset.s);upd()});
+  if($('sDone'))$('sDone').onclick=()=>{S.sel=new Set(list.filter(s=>s.status==='done').map(s=>s.id));upd()};
+  $('sAll').onclick=()=>{S.sel=new Set(list.map(s=>s.id));upd()};$('sNone').onclick=()=>{S.sel=new Set();upd()};
+  const go=fn=>async e=>{const b=e.currentTarget;if(!S.sel.size){toast(t('pick'));return}b.disabled=true;try{await fn([...S.sel])}catch(err){fail(err)}b.disabled=false};
+  $('eX').onclick=go(ids=>exportSites(ids,false));$('eZ').onclick=go(ids=>exportSites(ids,true));
+  $('eA').onclick=go(async ids=>{await setArchived(ids,!arch);toast(t('saved'));S.sel=new Set();await loadList();render()});
+}
+async function setArchived(ids,on){await q(S.sb.from('sites').update({archived:on,archived_at:on?new Date().toISOString():null}).in('id',ids))}
+const safeName=s=>String(s).replace(/[\\/:*?"<>|]+/g,'_').trim().slice(0,80)||'_';
+async function exportSites(ids,withPhotos){
+  toast(t('preparing'));await need('XLSX');if(withPhotos)await need('JSZip');
+  const [sites,pts,reps,phs,vis]=await Promise.all([q(S.sb.from('sites').select('*').in('id',ids)),q(S.sb.from('points').select('*').in('site_id',ids).order('ord')),
+    q(S.sb.from('reports').select('*').in('site_id',ids).order('created_at')),q(S.sb.from('photos').select('*').in('site_id',ids).order('created_at')),
+    q(S.sb.from('visits').select('*').in('site_id',ids).neq('kind','open').order('at'))]);
+  sites.sort((a,b)=>String(a.num).localeCompare(String(b.num),undefined,{numeric:true}));
+  const lastRep={};for(const r of reps)lastRep[r.site_id]=r.work_date;
+  const sum=[[t('num'),t('district'),t('name'),t('address'),t('planned'),t('pts'),t('status'),t('survey'),t('doneAt'),t('photoN'),t('notes')]];
+  const P=[[t('num'),t('name'),'#',t('pointNo'),t('cable'),t('place'),t('status'),t('note'),t('photoN'),t('edited'),'']];
+  const Rp=[[t('num'),t('name'),t('date'),t('repDone'),t('repCables'),t('repProb'),'']];
+  const V=[[t('num'),t('name'),t('date'),t('status'),'']];
+  const sm=Object.fromEntries(sites.map(s=>[s.id,s]));const zip=withPhotos?new JSZip():null;const jobs=[];
+  for(const s of sites){const sp=pts.filter(p=>p.site_id===s.id);const dir=safeName(s.num+' '+s.name);
+    sum.push([s.num,s.district,s.name,s.address,s.planned,`${sp.filter(p=>p.status==='done').length}/${sp.length}`,t('st_'+s.status),fmtD(s.survey),fmtD(lastRep[s.id]||s.archived_at),phs.filter(f=>f.site_id===s.id).length,s.notes]);
+    sp.forEach((p,i)=>{const own=phs.filter(f=>f.point_id===p.id);P.push([s.num,s.name,i+1,p.point_no,p.cable_no,p.place,t('ps_'+p.status),p.note,own.length,fmt(p.updated_at),nm(p.updated_by)]);
+      own.forEach((f,k)=>jobs.push([f.path,`${dir}/${safeName((p.point_no||t('pt')+' '+(i+1)))}${own.length>1?'_'+(k+1):''}.${f.path.split('.').pop()}`]))});
+    phs.filter(f=>f.site_id===s.id&&!f.point_id).forEach((f,k)=>jobs.push([f.path,`${dir}/${safeName(t('photos'))}_${k+1}.${f.path.split('.').pop()}`]));
+  }
+  for(const r of reps)Rp.push([sm[r.site_id]?.num,sm[r.site_id]?.name,fmtD(r.work_date),r.done_text,r.cables,r.problems,nm(r.user_id)]);
+  for(const x of vis)V.push([sm[x.site_id]?.num,sm[x.site_id]?.name,fmt(x.at),t('v_'+x.kind),nm(x.user_id)]);
+  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:lang==='he'}]};
+  const add=(aoa,name)=>{const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=aoa[0].map((_,c)=>({wch:Math.min(45,Math.max(6,...aoa.map(r=>String(r[c]??'').length))+2)}));XLSX.utils.book_append_sheet(wb,ws,name)};
+  add(sum,t('sumT'));add(P,t('ptsT'));add(Rp,t('repT').slice(0,31));add(V,t('visitsT'));
+  const xbuf=XLSX.write(wb,{bookType:'xlsx',type:'array'});const base=(lang==='he'?'דוח_':'otchet_')+today();
+  if(!withPhotos){saveBlob(new Blob([xbuf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),base+'.xlsx');return}
+  zip.file(base+'.xlsx',xbuf);
+  for(let i=0;i<jobs.length;i+=100){const part=jobs.slice(i,i+100);const {data}=await S.sb.storage.from('photos').createSignedUrls(part.map(j=>j[0]),600);
+    const urls=Object.fromEntries((data||[]).map(d=>[d.path,d.signedUrl]));
+    for(let k=0;k<part.length;k++){const [path,name]=part[k];toast(`${t('photoN')} ${i+k+1}/${jobs.length}`);try{const r=await fetch(urls[path]);if(r.ok)zip.file(name,await r.blob())}catch(e){}}}
+  saveBlob(await zip.generateAsync({type:'blob'}),base+'.zip');
+}
+
+// ---------- Start ----------
+$('bLang').onclick=()=>{lang=lang==='he'?'ru':'he';try{localStorage.setItem('lang',lang)}catch(e){}if(S.me)render();else if(!S.user&&S.sb)renderAuth();else chrome()};
+$('home').onclick=()=>{location.hash='list'};$('bAdmin').onclick=()=>{location.hash='admin'};
+$('bOut').onclick=async()=>{await S.sb.auth.signOut()};
+window.addEventListener('hashchange',route);
+(async()=>{
+  const C=window.APP_CONFIG||{};
+  if(!C.url||!C.key||!window.supabase){chrome();$('view').innerHTML=`<div class="empty">${esc(t('setup'))}</div>`;return}
+  S.sb=window.supabase.createClient(C.url,C.key);
+  let busy=false;
+  const start=async session=>{
+    if(busy)return;busy=true;
+    try{S.user=session?.user||null;S.me=null;S.sites=[];S.names={};S.urls={};S.people=[];S.invites=[];S.acc=[];S.log=[];
+      if(!S.user){renderAuth();return}
+      await loadMe();
+      if(!S.me){chrome();$('view').innerHTML=`<div class="empty">${esc(t('err'))}</div>`;return}
+      S.sb.rpc('touch').then(()=>{});
+      await route();
+    }finally{busy=false}
+  };
+  const {data}=await S.sb.auth.getSession();await start(data.session);
+  // setTimeout: не вызывать запросы Supabase внутри обработчика (рекомендация supabase-js, иначе возможна блокировка)
+  S.sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'&&S.user?.id===session?.user?.id)return;if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>start(session),0)});
+})();
+}
+</script>
+</body>
+</html>

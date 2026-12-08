@@ -1,0 +1,3 @@
+# Публикуется только папка site/ (supabase.sql и Инструкция.txt не попадают на сайт)
+[build]
+  publish = "site"
