@@ -49,7 +49,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 .num{font-weight:700;color:var(--acc);white-space:nowrap}.nm{font-size:18px;font-weight:500;flex:1}
 .prog{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;background:var(--ok)}
 .badge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;white-space:nowrap;border:1px solid currentColor}
-.b-done{color:var(--ok)}.b-pending,.b-todo{color:var(--acc)}.b-progress{color:#3a86c8}.b-problem,.b-blocked{color:var(--warn)}.b-director{color:#8a5cd0}.b-worker{color:var(--ok)}.b-invited{color:var(--mute)}
+.b-done{color:var(--ok)}.b-pending,.b-todo{color:var(--acc)}.b-progress{color:#3a86c8}.b-problem,.b-blocked{color:var(--warn)}.b-director,.b-main{color:#8a5cd0}.b-worker{color:var(--ok)}.b-invited{color:var(--mute)}
 .empty{padding:36px 20px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:14px}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
 .sheet h2{margin:4px 0;font-size:clamp(24px,5vw,32px);line-height:1.1}
@@ -128,7 +128,7 @@ repT:'Отчёты о работе',newRep:'+ Отчёт',repDone:'Что сде
 photos:'Фотографии',addPh:'Добавить фото',noPh:'Фото пока нет',visT:'Кто был на объекте',myVisT:'Мои визиты',v_open:'открыл',v_in:'пришёл',v_out:'ушёл',
 save:'Сохранить',cancel:'Отмена',del:'Удалить',editSite:'Изменить объект',addSite:'+ Объект',num:'Номер проекта',name:'Название',
 saved:'Сохранено',err:'Ошибка',uploading:'Загружаю фото…',noPts:'Точек нет',noRep:'Отчётов нет',noVis:'Визитов нет',
-r_director:'Директор',r_worker:'Рабочий',r_pending:'Ждёт',r_blocked:'Заблокирован',r_invited:'Приглашён',
+r_director:'Директор',r_main:'Главный директор',crewRO:'Список бригады меняет главный директор.',r_worker:'Рабочий',r_pending:'Ждёт',r_blocked:'Заблокирован',r_invited:'Приглашён',
 invite:'Пригласить рабочего',phone:'Телефон (для WhatsApp)',access:'Доступ',accAll:'Все объекты',accSome:'Только выбранные',accNone:'Нет',
 sendWa:'Отправить в WhatsApp',inviteSaved:'Приглашение сохранено. Отправьте ссылку в WhatsApp.',lastSeen:'Был',never:'ещё не заходил',
 approve:'Одобрить',block:'Заблокировать',unblock:'Разблокировать',role:'Роль',confirmDel:'Нажмите ещё раз, чтобы удалить',
@@ -174,7 +174,7 @@ repT:'דוחות עבודה',newRep:'+ דוח',repDone:'מה בוצע',repCables
 photos:'תמונות',addPh:'הוסף תמונות',noPh:'אין תמונות עדיין',visT:'מי היה באתר',myVisT:'הביקורים שלי',v_open:'פתח',v_in:'הגיע',v_out:'יצא',
 save:'שמור',cancel:'ביטול',del:'מחק',editSite:'ערוך אתר',addSite:'+ אתר',num:'מספר פרויקט',name:'שם',
 saved:'נשמר',err:'שגיאה',uploading:'מעלה תמונות…',noPts:'אין נקודות',noRep:'אין דוחות',noVis:'אין ביקורים',
-r_director:'מנהל',r_worker:'עובד',r_pending:'ממתין',r_blocked:'חסום',r_invited:'הוזמן',
+r_director:'מנהל',r_main:'מנהל ראשי',crewRO:'את רשימת הצוות משנה המנהל הראשי.',r_worker:'עובד',r_pending:'ממתין',r_blocked:'חסום',r_invited:'הוזמן',
 invite:'הזמן עובד',phone:'טלפון (לוואטסאפ)',access:'גישה',accAll:'כל האתרים',accSome:'אתרים נבחרים',accNone:'אין',
 sendWa:'שלח בוואטסאפ',inviteSaved:'ההזמנה נשמרה. שלח את הקישור בוואטסאפ.',lastSeen:'נכנס',never:'עוד לא נכנס',
 approve:'אשר',block:'חסום',unblock:'בטל חסימה',role:'תפקיד',confirmDel:'לחץ שוב כדי למחוק',
@@ -221,6 +221,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const APP_LINK=location.origin+location.pathname;
 const S={sb:null,user:null,me:null,sites:[],counts:{},last:{},names:{},view:'list',siteId:null,pts:[],reps:[],phs:[],urls:{},vis:[],myVis:[],people:[],invites:[],acc:[],log:[],q:'',d:'',s:'',lsel:new Set(),sort:{k:'num',dir:1},ord:{},ords:[],crew:[],onlyNew:false};
 const isDir=()=>S.me?.role==='director';
+const isMain=()=>isDir()&&(S.me.main??true);
 const DOM='@objects2026.app';
 const uname=p=>p?(p.name||String(p.email||'').replace(DOM,'')||'—'):'—';
 const DEV=(()=>{try{let d=localStorage.getItem('dev');if(!d){d=crypto.randomUUID().slice(0,8);localStorage.setItem('dev',d)}return d}catch(e){return ''}})();
@@ -236,7 +237,7 @@ function chrome(){
   const ok=S.me&&['director','worker'].includes(S.me.role);
   $('bOut').hidden=!S.user;$('bOut').textContent=t('out');
   $('bAdmin').hidden=!isDir();$('bAdmin').textContent=t('manage');
-  $('who').textContent=S.me?uname(S.me)+' · '+t('r_'+S.me.role):'';
+  $('who').textContent=S.me?uname(S.me)+' · '+t(isMain()?'r_main':'r_'+S.me.role):'';
 }
 
 // ---------- Auth ----------
@@ -303,22 +304,22 @@ async function route(){
   chrome();
   try{
     if(h.startsWith('site-')){S.view='site';S.siteId=h.slice(5);if(!S.sites.length)await loadList();await loadSite(S.siteId);logOpen(S.siteId)}
-    else if(h==='people'&&isDir()){S.view='people';await loadPeople()}
+    else if(h==='people'&&isMain()){S.view='people';await loadPeople()}
     else if(h==='admin'&&isDir()){S.view='admin'}
     else if(h==='crew'&&isDir()){S.view='crew';await loadCrew()}
-    else if(h==='dirs'&&isDir()){S.view='dirs';await loadDirs()}
-    else if(h==='workers'&&isDir()){S.view='workers';await loadWorkers()}
-    else if(h==='audit'&&isDir()){S.view='audit';if(!S.sites.length)await loadList();await loadAudit(false)}
+    else if(h==='dirs'&&isMain()){S.view='dirs';await loadDirs()}
+    else if(h==='workers'&&isMain()){S.view='workers';await loadWorkers()}
+    else if(h==='audit'&&isMain()){S.view='audit';if(!S.sites.length)await loadList();await loadAudit(false)}
     else if(h==='import'&&isDir()){S.view='import';S.imp=null;await loadList()}
     else if((h==='export'||h==='archive')&&isDir()){S.view=h;await loadList();S.sel=new Set(h==='export'?S.sites.filter(s=>!s.archived&&s.status==='done').map(s=>s.id):[])}
-    else if(h==='log'&&isDir()){S.view='log';if(!S.sites.length)await loadList();S.log=await q(S.sb.from('visits').select('*').order('at',{ascending:false}).limit(400))}
+    else if(h==='log'&&isMain()){S.view='log';if(!S.sites.length)await loadList();S.log=await q(S.sb.from('visits').select('*').order('at',{ascending:false}).limit(400))}
     else{S.view='list';await loadList()}
   }catch(e){fail(e)}
   render();window.scrollTo(0,0);
 }
 function render(){chrome();const v=$('view');({list:renderList,site:renderSite,crew:renderCrew,dirs:renderDirs,workers:renderWorkers,audit:renderAudit,people:renderPeople,log:renderLog,admin:renderAdmin,import:renderImport,export:renderPick,archive:renderPick})[S.view](v)}
 const openOnce={};
-function logOpen(id){if(!isDir())return;if(openOnce[id]&&Date.now()-openOnce[id]<600000)return;openOnce[id]=Date.now();S.sb.from('visits').insert({site_id:id,kind:'open',user_id:S.user.id}).then(()=>{})}
+function logOpen(id){if(!isMain())return;if(openOnce[id]&&Date.now()-openOnce[id]<600000)return;openOnce[id]=Date.now();S.sb.from('visits').insert({site_id:id,kind:'open',user_id:S.user.id}).then(()=>{})}
 
 // ---------- List ----------
 function renderList(v){
@@ -374,7 +375,7 @@ function renderDirList(v,all){
 
 // ---------- Site ----------
 function myIn(id){const m=S.vis.filter(x=>x.user_id===S.user.id&&x.kind!=='open');return m[0]?.kind==='in'?m[0]:null}
-function gallery(list){return list.length?`<div class="gal">${list.map(p=>{const u=S.urls[p.path];const pt=S.pts.find(x=>x.id===p.point_id);return `<div class="ph">${u?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" loading="lazy" alt=""></a>`:''}<span>${esc(pt?(pt.point_no||t('pt')+' '+pt.ord):p.point_idx?t('oPoint')+' '+p.point_idx:'')}${p.user_id&&isDir()?' · '+esc(nm(p.user_id)):''}</span>${isDir()?`<button type="button" data-delph="${esc(p.id)}">✕</button>`:''}</div>`}).join('')}</div>`:`<p class="muted">${esc(t('noPh'))}</p>`}
+function gallery(list){return list.length?`<div class="gal">${list.map(p=>{const u=S.urls[p.path];const pt=S.pts.find(x=>x.id===p.point_id);return `<div class="ph">${u?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" loading="lazy" alt=""></a>`:''}<span>${esc(pt?(pt.point_no||t('pt')+' '+pt.ord):p.point_idx?t('oPoint')+' '+p.point_idx:'')}${p.user_id&&isMain()?' · '+esc(nm(p.user_id)):''}</span>${isDir()?`<button type="button" data-delph="${esc(p.id)}">✕</button>`:''}</div>`}).join('')}</div>`:`<p class="muted">${esc(t('noPh'))}</p>`}
 function renderSite(v){
   if(!isDir())return renderSiteWorker(v);
   const s=S.sites.find(x=>x.id===S.siteId);if(!s){v.innerHTML=`<button class="ghost" id="back">${esc(t('back'))}</button><div class="empty">${esc(t('none'))}</div>`;$('back').onclick=()=>location.hash='list';return}
@@ -585,7 +586,7 @@ function renderDirs(v){
   v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button>
   <section class="sheet"><h3>${esc(t('dirsT'))}<button class="pri" id="dAdd">${esc(t('dirAdd'))}</button></h3>
   <table class="stack"><thead><tr><th>${esc(t('name'))}</th><th>${esc(t('user'))}</th><th>${esc(t('role'))}</th><th>${esc(t('lastSeen'))}</th></tr></thead><tbody>
-  ${S.dirs.map(p=>`<tr class="rb" data-u="${esc(p.id)}" tabindex="0"><td><b>${esc(p.name||'—')}</b>${p.id===S.user.id?' <span class="sm muted">(вы)</span>':''}</td><td>${esc(String(p.email).replace(DOM,''))}</td><td>${badge('r_',p.role)}</td><td class="sm muted">${p.last_seen?esc(fmt(p.last_seen)):esc(t('never'))}</td></tr>`).join('')}</tbody></table></section>`;
+  ${S.dirs.map(p=>`<tr class="rb" data-u="${esc(p.id)}" tabindex="0"><td><b>${esc(p.name||'—')}</b>${p.id===S.user.id?' <span class="sm muted">(вы)</span>':''}</td><td>${esc(String(p.email).replace(DOM,''))}</td><td>${p.role==='director'&&p.main?badge('r_','main'):badge('r_',p.role)}</td><td class="sm muted">${p.last_seen?esc(fmt(p.last_seen)):esc(t('never'))}</td></tr>`).join('')}</tbody></table></section>`;
   $('back').onclick=()=>{location.hash='admin'};
   $('dAdd').onclick=()=>dialog(`<h3>${esc(t('dirAdd'))}</h3>`+fld('login',t('login2'),'','text','required pattern="[A-Za-z0-9][A-Za-z0-9._\\-]{1,29}" autocapitalize="none" autocomplete="off"')+fld('name',t('name'),'')+fld('pw',t('pass6'),'','text','required minlength="6" autocomplete="off"'),
     async fd=>{const {error}=await S.sb.rpc('admin_create_user',{p_login:String(fd.get('login')).trim(),p_password:String(fd.get('pw')),p_name:String(fd.get('name')||'').trim()});if(error)throw error;await loadDirs();render()});
@@ -593,8 +594,8 @@ function renderDirs(v){
 }
 function editDir(p){
   const me=p.id===S.user.id;
-  const h=`<h3>${esc(p.name||p.email)}</h3><p class="sm muted">${esc(t('user'))}: ${esc(String(p.email).replace(DOM,''))}</p>`+fld('name',t('name'),p.name)+(me?'':sel('role',t('role'),p.role,[['director',t('r_director')],['blocked',t('r_blocked')]]))+fld('pw',t('newPassOpt'),'','text','minlength="6" autocomplete="off"');
-  dialog(h,async fd=>{const o={name:String(fd.get('name')||'').trim()};if(!me)o.role=fd.get('role');await q(S.sb.from('profiles').update(o).eq('id',p.id));
+  const h=`<h3>${esc(p.name||p.email)}</h3><p class="sm muted">${esc(t('user'))}: ${esc(String(p.email).replace(DOM,''))}</p>`+fld('name',t('name'),p.name)+(me?'':sel('role',t('role'),p.role==='director'&&p.main?'main':p.role,[['director',t('r_director')],['main',t('r_main')],['blocked',t('r_blocked')]]))+fld('pw',t('newPassOpt'),'','text','minlength="6" autocomplete="off"');
+  dialog(h,async fd=>{const o={name:String(fd.get('name')||'').trim()};if(!me){const r=fd.get('role');o.role=r==='main'?'director':r;o.main=r==='main'}await q(S.sb.from('profiles').update(o).eq('id',p.id));
     const pw=String(fd.get('pw')||'');if(pw){if(me){const {error}=await S.sb.auth.updateUser({password:pw});if(error)throw error}else{const {error}=await S.sb.rpc('admin_set_password',{p_user:p.id,p_password:pw});if(error)throw error}}
     if(me){S.me.name=o.name}await loadDirs();render()});
 }
@@ -658,10 +659,10 @@ function renderAudit(v){
 async function loadCrew(){S.crew=await q(S.sb.from('crew').select('*').order('active',{ascending:false}).order('name'))}
 function renderCrew(v){
   v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button>
-  <section class="sheet"><h3>${esc(t('crewList'))}<button class="pri" id="cAdd">${esc(t('crewAdd'))}</button></h3><p class="muted">${esc(t('crewTxt'))}</p>
-  ${S.crew.length?`<table class="stack"><thead><tr><th>${esc(t('crewName'))}</th><th>${esc(t('phone'))}</th><th></th></tr></thead><tbody>${S.crew.map(c=>`<tr class="rb" data-c="${esc(c.id)}" tabindex="0"><td><b>${esc(c.name)}</b></td><td>${esc(c.phone||'—')}</td><td class="sm muted">${c.active?'':esc(t('inactive'))}</td></tr>`).join('')}</tbody></table>`:`<p class="muted">${esc(t('none'))}</p>`}</section>
-  <section class="sheet"><form id="myph"><label for="mp">${esc(t('myPhone'))}</label><div class="row"><input id="mp" type="tel" value="${esc(S.me.phone||'')}" style="flex:1 1 200px;width:auto"><button class="pri">${esc(t('save'))}</button></div></form></section>`;
-  $('back').onclick=()=>{location.hash='admin'};$('cAdd').onclick=()=>editCrew(null);
+  <section class="sheet"><h3>${esc(t('crewList'))}${isMain()?`<button class="pri" id="cAdd">${esc(t('crewAdd'))}</button>`:''}</h3><p class="muted">${esc(t(isMain()?'crewTxt':'crewRO'))}</p>
+  ${S.crew.length?`<table class="stack"><thead><tr><th>${esc(t('crewName'))}</th><th>${esc(t('phone'))}</th><th></th></tr></thead><tbody>${S.crew.map(c=>`<tr ${isMain()?`class="rb" data-c="${esc(c.id)}" tabindex="0"`:''}><td><b>${esc(c.name)}</b></td><td>${esc(c.phone||'—')}</td><td class="sm muted">${c.active?'':esc(t('inactive'))}</td></tr>`).join('')}</tbody></table>`:`<p class="muted">${esc(t('none'))}</p>`}</section>
+  <section class="sheet" ${isMain()?'':'hidden'}><form id="myph"><label for="mp">${esc(t('myPhone'))}</label><div class="row"><input id="mp" type="tel" value="${esc(S.me.phone||'')}" style="flex:1 1 200px;width:auto"><button class="pri">${esc(t('save'))}</button></div></form></section>`;
+  $('back').onclick=()=>{location.hash='admin'};if($('cAdd'))$('cAdd').onclick=()=>editCrew(null);
   v.querySelectorAll('tr.rb').forEach(r=>{const go=()=>editCrew(S.crew.find(c=>c.id===r.dataset.c));r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
   $('myph').onsubmit=async e=>{e.preventDefault();try{const phone=$('mp').value.trim();await q(S.sb.from('profiles').update({phone}).eq('id',S.user.id));S.me.phone=phone;toast(t('saved'))}catch(err){fail(err)}};
 }
@@ -741,7 +742,7 @@ function renderLog(v){
 }
 // ---------- Admin menu ----------
 function renderAdmin(v){
-  const tiles=[['import','impT','admImpD'],['export','expT','admExpD'],['archive','archT','admArchD'],['crew','crewList','admCrewD'],['workers','workersT','workersD'],['dirs','dirsT','dirsD'],['audit','auditT','auditD'],['pass','passT','passD']];
+  const tiles=[['import','impT','admImpD'],['export','expT','admExpD'],['archive','archT','admArchD'],['crew','crewList','admCrewD'],...(isMain()?[['workers','workersT','workersD'],['dirs','dirsT','dirsD'],['audit','auditT','auditD']]:[]),['pass','passT','passD']];
   v.innerHTML=`<button class="ghost" id="back" style="margin-bottom:12px">${esc(t('back'))}</button><div class="list">${tiles.map(([h,a,b])=>`<button class="site" data-h="${h}"><div class="nm">${esc(t(a))}</div><div class="sm muted">${esc(t(b))}</div></button>`).join('')}</div>`;
   $('back').onclick=()=>{location.hash='list'};
   v.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{if(b.dataset.h==='pass')changePass();else location.hash=b.dataset.h});
