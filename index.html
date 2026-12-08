@@ -61,6 +61,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:9px 0 3px}
 .msg small{display:block;font-size:10px;opacity:.7;margin-top:2px}
 .sugg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .sugg button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
+.leaflet-control-layers label{display:block;margin:2px 0;font-size:13px;color:var(--ink)}.leaflet-control-layers label span{display:inline}.leaflet-control-layers input{width:auto;padding:0;margin:0 6px 0 0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#17323a;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:9999;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 .empty{color:var(--mut);text-align:center;padding:30px 10px}
@@ -74,7 +75,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:9px 0 3px}
 <body>
 <header>
   <h1>🎣 РыбаКарта <span style="font-weight:400;opacity:.8">· демо</span></h1>
-  <div class="sub">Демо без сервера: данные живут только в вашем браузере. Места-примеры и «авторы» выдуманы, карта схематичная.</div>
+  <div class="sub">Демо без сервера: данные живут только в вашем браузере. Места-примеры и «авторы» выдуманы.</div>
   <button id="resetBtn">Сбросить демо</button>
 </header>
 <div class="app">
@@ -278,20 +279,32 @@ const SAMPLES=[
 ];
 
 /* ---------- карта ---------- */
-const map=L.map('map',{minZoom:8,maxZoom:16,zoomSnap:.5,maxBounds:[[31.2,34.0],[33.5,36.3]],maxBoundsViscosity:.8});
+const map=L.map('map',{minZoom:3,maxZoom:18,zoomSnap:.5});
+// Запасная схема: видна, только если настоящие карты не загрузились (например, внутри этой страницы-превью)
+const schema=L.layerGroup().addTo(map);
+const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© участники OpenStreetMap'});
+const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Снимки © Esri'});
+const sea_=L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',{maxZoom:18,attribution:'Морская разметка © OpenSeaMap'});
+let tilesOk=false,tileErr=0;
+[osm,sat,sea_].forEach(t=>{
+  t.on('tileload',()=>{tilesOk=true;if(map.hasLayer(schema))map.removeLayer(schema)});
+  t.on('tileerror',()=>{if(!tilesOk&&++tileErr===4)toast('Настоящая карта здесь не загружается, показана схема. Откройте страницу вне превью.')});
+});
+osm.addTo(map);
+L.control.layers({'Карта':osm,'Спутник':sat},{'Морская разметка (OpenSeaMap)':sea_},{collapsed:false,position:'topright'}).addTo(map);
 map.fitBounds([[31.7,34.55],[33.2,35.85]]);
 const sea=[[33.3,34.0],[33.3,35.13],[33.09,35.10],[32.92,35.07],[32.83,35.03],[32.80,34.96],[32.69,34.93],[32.45,34.88],[32.33,34.84],[32.08,34.76],[31.80,34.64],[31.2,34.4],[31.2,34.0]];
-L.polygon(sea,{color:'#9cc5d6',weight:1,fillColor:'#cfe6ef',fillOpacity:1,interactive:false}).addTo(map);
+L.polygon(sea,{color:'#9cc5d6',weight:1,fillColor:'#cfe6ef',fillOpacity:1,interactive:false}).addTo(schema);
 const water={color:'#8dbdd0',weight:1,fillColor:'#cfe6ef',fillOpacity:1,interactive:false};
-L.polygon([[32.872,35.575],[32.866,35.605],[32.83,35.622],[32.78,35.622],[32.735,35.612],[32.712,35.585],[32.72,35.560],[32.76,35.548],[32.80,35.546],[32.845,35.548]],water).addTo(map);
-L.polygon([[33.12,35.59],[33.12,35.625],[33.09,35.625],[33.09,35.59]],water).addTo(map);
+L.polygon([[32.872,35.575],[32.866,35.605],[32.83,35.622],[32.78,35.622],[32.735,35.612],[32.712,35.585],[32.72,35.560],[32.76,35.548],[32.80,35.546],[32.845,35.548]],water).addTo(schema);
+L.polygon([[33.12,35.59],[33.12,35.625],[33.09,35.625],[33.09,35.59]],water).addTo(schema);
 const river={color:'#9cc5d6',weight:3,opacity:.9,interactive:false};
-L.polyline([[33.10,35.61],[32.99,35.62],[32.90,35.61]],river).addTo(map);
-L.polyline([[32.70,35.57],[32.55,35.56],[32.35,35.54],[32.10,35.55]],river).addTo(map);
-L.polyline([[32.10,34.93],[32.11,34.84],[32.10,34.80],[32.098,34.77]],river).addTo(map);
+L.polyline([[33.10,35.61],[32.99,35.62],[32.90,35.61]],river).addTo(schema);
+L.polyline([[32.70,35.57],[32.55,35.56],[32.35,35.54],[32.10,35.55]],river).addTo(schema);
+L.polyline([[32.10,34.93],[32.11,34.84],[32.10,34.80],[32.098,34.77]],river).addTo(schema);
 function label(lat,lon,text,cls,dot){
   const html=dot?'<div style="display:flex;align-items:center;gap:4px"><div class="dot"></div><span class="lbl '+(cls||'')+'">'+text+'</span></div>':'<span class="lbl '+(cls||'')+'">'+text+'</span>';
-  L.marker([lat,lon],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html,iconSize:dot?[90,14]:[0,0],iconAnchor:dot?[4,7]:[0,0]})}).addTo(map);
+  L.marker([lat,lon],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html,iconSize:dot?[90,14]:[0,0],iconAnchor:dot?[4,7]:[0,0]})}).addTo(schema);
 }
 label(32.78,35.59,'Кинерет','water');label(33.113,35.763,'Бенталь','water');label(33.20,35.68,'Голаны','water');label(33.135,35.55,'Хула','water');label(32.2,34.45,'Средиземное море','water');
 [['Хайфа',32.80,34.99],['Акко',32.92,35.07],['Тверия',32.79,35.53],['Хадера',32.44,34.91],['Нетания',32.32,34.86],['Тель-Авив',32.07,34.78],['Ашдод',31.80,34.65]].forEach(c=>label(c[1],c[2],c[0],'',true));
